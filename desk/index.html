@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refund Desk: can I return this?</title>
+<meta name="description" content="Keep your orders in your browser. Ask the shop's own agent whether an item can be returned. Your key and details never leave your browser.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assistant.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><strong>Refund Desk</strong><span class="tag">your orders stay in this browser</span></div></header>
+<main class="wrap">
+<h1>Can I return this?</h1>
+<p class="lead">Add what you bought. The Desk asks the shop's own returns agent, in your browser, and drafts your claim.</p>
+<section aria-labelledby="orders-h">
+<h2 id="orders-h">Your orders</h2>
+<p id="empty" class="empty">No orders yet. Add one below, or describe it to the assistant.</p>
+<ul id="orders" class="orders"></ul>
+</section>
+<section aria-labelledby="add-h">
+<h2 id="add-h">Add an order</h2>
+<form id="order-form" class="grid">
+<label>Item<input name="item" maxlength="80" required placeholder="Trail jacket"></label>
+<label>Shop<select name="shop"><option value="northgate">Northgate Outfitters</option></select></label>
+<label>Category<select name="category"><option value="apparel">Apparel</option><option value="footwear">Footwear</option><option value="electronics">Electronics</option><option value="outdoor_gear">Outdoor gear</option><option value="sale_items">Sale items</option><option value="gift_cards">Gift cards</option></select></label>
+<label>Price<input name="price" type="number" min="0" step="0.01" required value="0"></label>
+<label>Delivered on<input name="deliveredOn" type="date" required></label>
+<label>Condition<select name="condition"><option>unused</option><option>opened</option><option>worn</option><option>defective</option></select></label>
+<button type="submit">Add order</button>
+</form>
+<p id="form-msg" role="status"></p>
+</section>
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask the Desk</h2>
+  <p>Describe an order in plain words. It asks the shop itself whether the item can go back, then drafts your claim.</p>
+  <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+
+</main>
+<footer class="wrap small">Open agentic website. Network <code>refund_desk</code>. Your ledger is stored only in this browser. The assistant sends your messages and the page data it reads to the model provider you choose. The shop's agent gets only item category, days and condition, after you agree on a card.</footer>
+</body>
+</html>
