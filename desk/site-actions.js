@@ -33,7 +33,7 @@ class SiteActions {
           shop: { type: "string", enum: Object.keys(Ledger.SHOPS), description: "The shop id." },
           category: { type: "string", enum: Object.keys(Ledger.CATEGORIES), description: "Category id." },
           price: { type: "number", minimum: 0, maximum: 1000000, description: "Price paid." },
-          deliveredOn: { type: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}$", description: "Delivery date, YYYY-MM-DD, not in the future." },
+          deliveredOn: { type: "string", minLength: 10, maxLength: 10, description: "Delivery date, YYYY-MM-DD, not in the future." },
           condition: { type: "string", enum: Ledger.CONDITIONS, description: "Current condition of the item." },
         },
       },

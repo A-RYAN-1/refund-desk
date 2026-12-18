@@ -7,6 +7,6 @@ Entry for the Open Agentic Web Challenge. Two open agentic websites on two origi
 
 `tools/` holds the official agentify-website skill and conformance check (Apache-2.0, from cognizant-ai-labs/agentic-web; see `tools/UPSTREAM-LICENSE-Apache-2.0.txt`). Each site carries a copy of the official browser runtime unchanged.
 
-Test: `node --test "merchant/tests/*.test.mjs"`. Rebuild a network: `node tools/agentify-skill/agentify-website/scripts/build_network.mjs merchant/northgate_returns.hocon --manifest merchant/agent-manifest.json`.
+Test: `node --test "merchant/tests/*.test.mjs"`. Rebuild a network: `node tools/skills/agentify-website/scripts/build_network.mjs merchant/northgate_returns.hocon --manifest merchant/agent-manifest.json`.
 
 The assistants send the visitor's messages and the page data they read to the LLM provider the visitor picks.
