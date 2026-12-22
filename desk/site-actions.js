@@ -8,6 +8,7 @@ class SiteActions {
     actions.register(SiteActions.addOrder());
     actions.register(SiteActions.setCondition());
     actions.register(SiteActions.markFiled());
+    actions.register(SiteActions.saveClaim());
   }
 
   static readOrders() {
@@ -54,6 +55,22 @@ class SiteActions {
         },
       },
       execute: (a) => App.page.setCondition(a.id, a.condition),
+    };
+  }
+
+  static saveClaim() {
+    return {
+      name: "save_claim",
+      description: "Put the claim for one order on the page. Pass the order id and claim_writer's text. The page asks the shop's rules itself and uses the text only if every figure in it matches; otherwise it writes the claim from the shop's answer and returns why. Returns the text now on the page.",
+      effect: "write",
+      inputSchema: {
+        type: "object", additionalProperties: false, required: ["id", "text"],
+        properties: {
+          id: { type: "string", description: "Order id from website_get_orders." },
+          text: { type: "string", maxLength: 1500, description: "The draft from claim_writer." },
+        },
+      },
+      execute: (a) => App.page.saveClaim(a.id, a.text),
     };
   }
 

@@ -9,4 +9,8 @@ Entry for the Open Agentic Web Challenge. Two open agentic websites on two origi
 
 Test: `node --test "merchant/tests/*.test.mjs"`. Rebuild a network: `node tools/skills/agentify-website/scripts/build_network.mjs merchant/northgate_returns.hocon --manifest merchant/agent-manifest.json`.
 
+**Claim text (2026-12-22):** "Draft claim" asks the shop's shared `check_return` read and writes the claim from its answer. A draft from the assistant is used only if every figure in it matches the shop and the ledger (`desk/js/claim.js`, tests in `desk/tests/claim.test.mjs`).
+
+Test the desk: `node --test "desk/tests/*.test.mjs"`.
+
 The assistants send the visitor's messages and the page data they read to the LLM provider the visitor picks.
