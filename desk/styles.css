@@ -10,3 +10,6 @@ label{display:flex;flex-direction:column;font-size:14px;gap:4px}input,select{min
 button[type=submit]{min-height:44px;background:#0b5d4b;color:#fff;border:0;border-radius:6px;font:inherit;cursor:pointer;align-self:end}
 #form-msg,#orders-msg{min-height:1.5em;font-weight:600}.ok{color:#0b5d4b}.err{color:#b42318}textarea{font:inherit;padding:10px;border:1px solid #b6c2bf;border-radius:6px;width:100%}.claim-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.claim-actions button{min-height:44px;padding:0 16px;background:#0b5d4b;color:#fff;border:0;border-radius:6px;font:inherit;cursor:pointer}.small{font-size:13px;color:#59636e;padding:24px 16px 32px}
 @media(max-width:600px){h1{font-size:26px}.order{grid-template-columns:1fr}.order-actions{grid-column:1;grid-row:auto}}
+.backup-key { margin: 0 0 12px; }
+.backup-key summary { cursor: pointer; }
+.backup-key input { display: block; width: 100%; max-width: 28rem; }

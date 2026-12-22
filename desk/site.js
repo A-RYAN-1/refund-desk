@@ -6,6 +6,7 @@
 // keeps the page object. Delete the import if reviewDetails() does not need it, as in
 // live URL mode.
 import { App } from "./script.js";
+import { Fallback } from "./js/fallback.js";
 
 /**
  * Boots the browser runtime in the page's assistant section.
@@ -305,5 +306,12 @@ export class AssistantMount {
 
 // Boot only in a browser. Node tests import this file to check the dialog's words.
 if (typeof window !== "undefined") {
+  const input = document.querySelector("#backup-key");
+  input.value = sessionStorage.getItem("backup-key") || "";
+  input.addEventListener("input", () => sessionStorage.setItem("backup-key", input.value.trim()));
+  window.fetch = Fallback.wrap(window.fetch.bind(window), () => input.value.trim(), (reason) => {
+    document.querySelector("#backup-status").textContent = `Otari was skipped (${reason}). Answers now come from Gemini.`;
+    document.querySelector(".backup-key").open = true;
+  });
   await AssistantMount.start();
 }
