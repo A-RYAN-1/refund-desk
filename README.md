@@ -11,6 +11,8 @@ Test: `node --test "merchant/tests/*.test.mjs"`. Rebuild a network: `node tools/
 
 **Claim text (2026-12-22):** "Draft claim" asks the shop's shared `check_return` read and writes the claim from its answer. A draft from the assistant is used only if every figure in it matches the shop and the ledger (`desk/js/claim.js`, tests in `desk/tests/claim.test.mjs`).
 
+**Backup model (2026-12-23):** the desk uses the visitor's Otari key first. When Otari answers 402, 429 or a server error, or cannot be reached, the same request goes to Gemini on a backup key the visitor saves for that tab (`desk/js/fallback.js`, tests in `desk/tests/fallback.test.mjs`).
+
 Test the desk: `node --test "desk/tests/*.test.mjs"`.
 
 The assistants send the visitor's messages and the page data they read to the LLM provider the visitor picks.
