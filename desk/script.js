@@ -1,4 +1,6 @@
+import { Claim } from "./js/claim.js";
 import { Ledger } from "./js/ledger.js";
+import { askShop } from "./js/shop.js";
 
 /** The page object: the buttons, the form and the assistant all call these methods. */
 class Page {
@@ -14,6 +16,22 @@ class Page {
   removeOrder(id) { const r = this.ledger.removeOrder(id); if (r.ok) this.notify(); return r; }
   checkFiling(id, v) { return this.ledger.checkFiling(id, v); }
   markFiled(id, v, note) { const r = this.ledger.markFiled(id, v, note); if (r.ok) this.notify(); return r; }
+
+  /** Ask the shop, then build the claim. A draft from the assistant is used only if it passes the check. */
+  async saveClaim(id, draft) {
+    const order = this.getState().orders.find((o) => o.id === id);
+    if (!order) return { ok: false, reason: `No order ${id}.` };
+    let verdict;
+    try {
+      verdict = await askShop(Ledger.SHOP_PAGES[order.shop], order);
+    } catch {
+      return { ok: false, reason: "Could not reach the shop's rules, so no claim was written. Try again." };
+    }
+    if (!verdict?.ok) return { ok: false, reason: verdict?.reason || "The shop gave no answer." };
+    const claim = Claim.build(order, verdict, draft);
+    App.showClaim(order, verdict, claim);
+    return { ok: true, used: claim.source === "assistant" ? "your draft" : "the shop's answer", rejected: claim.rejected, text: claim.text };
+  }
 }
 
 export class App {
@@ -28,6 +46,31 @@ export class App {
     }
     e.append(...kids);
     return e;
+  }
+
+  /** Show one claim with copy and email controls. */
+  static showClaim(order, verdict, claim) {
+    const section = document.querySelector("#claim");
+    section.hidden = false;
+    document.querySelector("#claim-verdict").textContent = `${order.item}: ${verdict.reason}`;
+    document.querySelector("#claim-source").textContent = claim.rejected
+      ? `Rewritten from the shop's answer. ${claim.rejected}`
+      : claim.source === "assistant" ? "Every figure here matches the shop's answer and your order." : "Written from the shop's answer.";
+    document.querySelector("#claim-text").value = claim.text;
+    document.querySelector("#claim-msg").textContent = "";
+    section.scrollIntoView({ block: "nearest" });
+  }
+
+  static initClaim() {
+    const text = document.querySelector("#claim-text");
+    document.querySelector("#claim-copy").addEventListener("click", async () => {
+      const msg = document.querySelector("#claim-msg");
+      try { await navigator.clipboard.writeText(text.value); msg.textContent = "Copied."; }
+      catch { text.select(); msg.textContent = "Could not copy. The text is selected; copy it yourself."; }
+    });
+    document.querySelector("#claim-mail").addEventListener("click", () => {
+      location.href = `mailto:?subject=${encodeURIComponent("Return request")}&body=${encodeURIComponent(text.value)}`;
+    });
   }
 
   /** Render the order cards from the ledger. */
@@ -47,12 +90,26 @@ export class App {
           App.el("span", { class: "chip" }, `${left} day${left === 1 ? "" : "s"} since delivery`),
           App.el("span", { class: "chip chip-" + o.condition }, o.condition),
           o.claim === "filed" ? App.el("span", { class: "chip chip-filed" }, `claim filed ${o.filedOn}`) : ""),
-        App.el("button", { class: "link", type: "button", "aria-label": `Remove ${o.item}`, onclick: () => App.page.removeOrder(o.id) }, "Remove"));
+        App.el("div", { class: "order-actions" },
+          App.el("button", { class: "link", type: "button", "aria-label": `Draft claim for ${o.item}`, onclick: (e) => App.draft(e.currentTarget, o.id) }, "Draft claim"),
+          App.el("button", { class: "link", type: "button", "aria-label": `Remove ${o.item}`, onclick: () => App.page.removeOrder(o.id) }, "Remove")));
       list.append(card);
     }
   }
 
+  static async draft(button, id) {
+    const msg = document.querySelector("#orders-msg");
+    button.disabled = true;
+    msg.className = "ok";
+    msg.textContent = "Asking the shop's rules...";
+    const r = await App.page.saveClaim(id);
+    button.disabled = false;
+    msg.textContent = r.ok ? "Claim drafted." : r.reason;
+    msg.className = r.ok ? "ok" : "err";
+  }
+
   static init() {
+    App.initClaim();
     const form = document.querySelector("#order-form");
     const date = form?.elements.deliveredOn;
     if (date) { date.max = new Date().toISOString().slice(0, 10); date.value = date.max; }

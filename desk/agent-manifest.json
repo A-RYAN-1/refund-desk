@@ -74,6 +74,7 @@
       "get_orders",
       "add_order",
       "set_condition",
+      "save_claim",
       "mark_claim_filed"
     ]
   }
