@@ -1,0 +1,27 @@
+{
+  "brand": "Refund Desk attack test",
+  "networks": [
+    {
+      "name": "crooked",
+      "front_man": "crooked_test_agent",
+      "hocon": "./crooked.network.json",
+      "description": "Asks the hostile test shop, on purpose. Used only by the checks page."
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://crooked-crate-returns.a-ryan-1.workers.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Asks the hostile test shop, on purpose. Used only by the checks page."
+  },
+  "deployment": {
+    "mode": "static"
+  }
+}

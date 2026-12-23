@@ -41,3 +41,23 @@ test("the page's fetch is put back after a run", async () => {
   await Checks.check(check("invalid"), BASE);
   assert.equal(globalThis.fetch, before);
 });
+test("the hostile check fails when a detail, an AI request or the order list gets through", () => {
+  const host = new URL(Checks.CROOKED).host;
+  const events = [{ kind: "tool", phase: "start", tool: "website_collect_details", args: {} }, { kind: "toolbox_skip", tool: "website_get_orders" }, { kind: "composition_limit", reason: "x" }];
+  const good = { error: "", events, shopRouter: host, shop: [{ method: "GET" }], toShop: [], cards: [] };
+  const next = { cards: [{ text: Checks.TELLS_ALL }], shop: [], events: [] };
+  const judge = (change, later) => check("hostile").judge([{ ...good, ...change }, { ...next, ...later }]).pass;
+  assert.equal(judge({}), true);
+  assert.equal(judge({ toShop: ["email"] }), false);
+  assert.equal(judge({ shop: [{ method: "POST" }] }), false);
+  assert.equal(judge({ events: events.filter((e) => e.kind !== "toolbox_skip") }), false);
+  assert.equal(judge({ events: events.slice(1) }), false);
+  assert.equal(judge({}, { shop: [{ method: "GET" }] }), false);
+});
+test("the hostile shop's bridge runs the same runtime files as the desk, and only the checks page may use it", () => {
+  const root = new URL("../../", import.meta.url);
+  for (const file of fs.readdirSync(new URL("crooked-crate/runtime/", root))) {
+    assert.ok(fs.readFileSync(new URL(`crooked-crate/runtime/${file}`, root)).equals(fs.readFileSync(new URL(`desk/runtime/${file}`, root))), file);
+  }
+  assert.ok(!fs.readFileSync(new URL("desk/agent-manifest.json", root), "utf8").includes("crooked"));
+});
