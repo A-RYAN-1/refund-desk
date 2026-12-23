@@ -1,0 +1,25 @@
+{
+  "brand": "Refund Desk spec check fixture",
+  "networks": [
+    {
+      "name": "closed",
+      "front_man": "closed_agent",
+      "hocon": "./closed.network.json",
+      "description": "Lists a shop its own policy does not allow, on purpose."
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Lists a shop its own policy does not allow, on purpose."
+  },
+  "deployment": {
+    "mode": "static"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "brand": "Refund Desk spec check fixture",
+  "networks": [
+    {
+      "name": "broken",
+      "front_man": "broken_agent",
+      "hocon": "./broken.network.json",
+      "description": "Broken on purpose: its agent lists a tool that does not exist."
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Broken on purpose: its agent lists a tool that does not exist."
+  },
+  "deployment": {
+    "mode": "static"
+  }
+}
