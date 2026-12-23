@@ -51,6 +51,7 @@ export class AssistantMount {
         sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
       });
       AssistantMount.engine = booted.engine;
+      booted.trace.addEventListener("event", (e) => App.page.evidence.trace(e.detail));
       AssistantMount.defaultReview = booted.engine.onActionConfirm;
       booted.engine.onActionConfirm = AssistantMount.review;
       AssistantMount.defaultConsent = booted.engine.onConsent;
@@ -151,6 +152,7 @@ export class AssistantMount {
     const answer = AssistantMount.defaultConsent(info);
     AssistantMount.focusConsentCard();
     const decision = await answer;
+    App.page.evidence.consent(info, decision);
     // Answering the card removes its buttons, so focus may fall to the page body.
     AssistantMount.keepFocusInChat();
     return decision;
@@ -309,7 +311,9 @@ if (typeof window !== "undefined") {
   const input = document.querySelector("#backup-key");
   input.value = sessionStorage.getItem("backup-key") || "";
   input.addEventListener("input", () => sessionStorage.setItem("backup-key", input.value.trim()));
-  window.fetch = Fallback.wrap(window.fetch.bind(window), () => input.value.trim(), (reason) => {
+  App.page.evidence.secrets = () => [AssistantMount.engine?.byokKey, input.value.trim()].filter((k) => k && k !== "demo");
+  // Inside the fallback, so the evidence shows the host each request really went to.
+  window.fetch = Fallback.wrap(App.page.evidence.watchFetch(window.fetch.bind(window)), () => input.value.trim(), (reason) => {
     document.querySelector("#backup-status").textContent = `Otari was skipped (${reason}). Answers now come from Gemini.`;
     document.querySelector(".backup-key").open = true;
   });
