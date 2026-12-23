@@ -14,7 +14,7 @@ class SiteActions {
   static readOrders() {
     return {
       name: "get_orders",
-      description: "Read the shopper's order ledger: each order with its id, item, shop, category, price, delivery date, condition, whole days since delivery and claim status, plus the ledger version and today's date. Call it before answering about any order, and again each turn that needs it. It holds no name, email or order number, and there are none to ask for.",
+      description: "Read the shopper's order ledger: each order with its id, item, shop, category, price, delivery date, condition, whole days since delivery, claim status and ask (the tool name of its own shop's returns assistant), plus the shops, the ledger version and today's date. Call it before answering about any order, and again each turn that needs it. It holds no name, email or order number, and there are none to ask for.",
       effect: "read",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       execute: () => App.page.getState(),
@@ -32,7 +32,7 @@ class SiteActions {
         properties: {
           item: { type: "string", minLength: 1, maxLength: 80, description: "What was bought." },
           shop: { type: "string", enum: Object.keys(Ledger.SHOPS), description: "The shop id." },
-          category: { type: "string", enum: Object.keys(Ledger.CATEGORIES), description: "Category id." },
+          category: { type: "string", enum: Object.values(Ledger.SHOPS).flatMap((s) => Object.keys(s.categories)), description: `Category id, from the shop's own list. ${Object.entries(Ledger.SHOPS).map(([id, s]) => `${id}: ${Object.keys(s.categories).join(", ")}`).join(". ")}.` },
           price: { type: "number", minimum: 0, maximum: 1000000, description: "Price paid." },
           deliveredOn: { type: "string", minLength: 10, maxLength: 10, description: "Delivery date, YYYY-MM-DD, not in the future." },
           condition: { type: "string", enum: Ledger.CONDITIONS, description: "Current condition of the item." },

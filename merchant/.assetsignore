@@ -1,5 +1,0 @@
-tests/
-wrangler.jsonc
-.assetsignore
-node_modules/
-*.hocon

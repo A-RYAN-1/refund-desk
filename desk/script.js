@@ -24,7 +24,7 @@ class Page {
   async saveClaim(id, draft) {
     const order = this.getState().orders.find((o) => o.id === id);
     if (!order) return { ok: false, reason: `No order ${id}.` };
-    const page = Ledger.SHOP_PAGES[order.shop];
+    const { page } = Ledger.SHOPS[order.shop];
     const host = new URL(page).host;
     // The assistant may contact a shop only after the visitor agreed on its card.
     if (draft !== undefined && !this.evidence.allowed(host)) {
@@ -100,7 +100,7 @@ export class App {
       const card = App.el("li", { class: "order", "data-id": o.id },
         App.el("div", { class: "order-main" },
           App.el("strong", {}, o.item),
-          App.el("span", { class: "muted" }, `${Ledger.SHOPS[o.shop]} · ${Ledger.CATEGORIES[o.category]} · ${o.price.toFixed(2)}`)),
+          App.el("span", { class: "muted" }, `${Ledger.SHOPS[o.shop].name} · ${Ledger.SHOPS[o.shop].categories[o.category]} · ${o.price.toFixed(2)}`)),
         App.el("div", { class: "order-meta" },
           App.el("span", { class: "chip" }, `${left} day${left === 1 ? "" : "s"} since delivery`),
           App.el("span", { class: "chip chip-" + o.condition }, o.condition),
@@ -123,9 +123,20 @@ export class App {
     msg.className = r.ok ? "ok" : "err";
   }
 
+  /** Fill the shop list, and the category list with the chosen shop's own categories. */
+  static initShops(form) {
+    const { shop, category } = form.elements;
+    const fill = (select, labels) => select.replaceChildren(...Object.entries(labels).map(([value, label]) => App.el("option", { value }, label)));
+    const showCategories = () => fill(category, Ledger.SHOPS[shop.value].categories);
+    fill(shop, Object.fromEntries(Object.entries(Ledger.SHOPS).map(([id, s]) => [id, s.name])));
+    shop.addEventListener("change", showCategories);
+    showCategories();
+  }
+
   static init() {
     App.initClaim();
     const form = document.querySelector("#order-form");
+    if (form) App.initShops(form);
     const date = form?.elements.deliveredOn;
     if (date) { date.max = new Date().toISOString().slice(0, 10); date.value = date.max; }
     form?.addEventListener("submit", (e) => {
@@ -135,7 +146,8 @@ export class App {
       const msg = document.querySelector("#form-msg");
       msg.textContent = r.ok ? `Added ${r.order.item}.` : r.reason;
       msg.className = r.ok ? "ok" : "err";
-      if (r.ok) form.elements.item.value = "";
+      // elements.item is the collection's own method, not the field.
+      if (r.ok) form.elements.namedItem("item").value = "";
     });
     App.page.evidence.onChange = () => EvidenceView.render(App.page.evidence.entries, App.el);
     App.page.onChange(App.render);

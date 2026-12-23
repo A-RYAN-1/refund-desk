@@ -1,10 +1,14 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import test from "node:test";
 import { Claim } from "../js/claim.js";
-import { SiteData } from "../../merchant/js/site-data.js";
+
+// Recorded from both shops as return-policy-kit builds them, one per distinct answer.
+const ANSWERS = JSON.parse(fs.readFileSync(new URL("shop-answers.json", import.meta.url)));
+const answer = (category, condition, outcome) => ANSWERS.find((a) => a.verdict.category === category && a.condition === condition && a.verdict.outcome === outcome).verdict;
 
 const order = { item: "Camera X100", category: "electronics", price: 200, deliveredOn: "2026-12-12", condition: "opened", days_since_delivery: 10 };
-const verdict = SiteData.check(order.category, order.days_since_delivery, order.condition);
+const verdict = { ...answer("electronics", "opened", "refund_with_fee"), days_left: 5 };
 const good = "My Camera X100 arrived on 12 December 2026. Your 15 percent restocking fee leaves 170.00 of 200. Please refund me.";
 
 test("keeps a draft that states only the shop's and the ledger's figures", () => {
@@ -22,8 +26,8 @@ test("rejects a wrong fee, day count, month or promise", () => {
   }
 });
 test("rejects a refund route or postage promise the shop did not give", () => {
-  const money = SiteData.check("apparel", 10, "unused");
-  const faulty = SiteData.check("apparel", 10, "defective");
+  const money = answer("apparel", "unused", "full_refund");
+  const faulty = answer("apparel", "defective", "full_refund");
   assert.match(Claim.problem("Please refund my original payment method.", order, verdict), /a way the shop did not/);
   assert.match(Claim.problem("Please give me store credit.", order, money), /store credit/);
   assert.match(Claim.problem("Please send a prepaid label.", order, money), /postage/);
@@ -35,14 +39,10 @@ test("terms name the refund type and postage, and say when the shop is silent", 
   assert.deepEqual(Claim.terms({ eligible: true, outcome: "full_refund" }), { "What you get": "The shop does not say", "Return postage": "The shop does not say" });
   assert.deepEqual(Claim.terms({ eligible: false, outcome: "none" }), {});
 });
-test("the rebuilt text passes its own check for every outcome", () => {
-  for (const category of Object.keys(SiteData.CATEGORIES)) {
-    for (const condition of SiteData.CONDITIONS) {
-      for (const days of [0, 7, 30, 31, 200]) {
-        const o = { ...order, category, condition, days_since_delivery: days };
-        const v = SiteData.check(category, days, condition);
-        assert.equal(Claim.problem(Claim.template(o, v), o, v), "", `${category} ${condition} ${days}`);
-      }
-    }
+test("the rebuilt text passes its own check for every answer of both shops", () => {
+  assert.deepEqual([...new Set(ANSWERS.map((a) => a.shop))], ["northgate", "alder-pine"]);
+  for (const { shop, days, condition, verdict: v } of ANSWERS) {
+    const o = { ...order, category: v.category, condition, days_since_delivery: days };
+    assert.equal(Claim.problem(Claim.template(o, v), o, v), "", `${shop} ${v.category} ${condition} ${days}`);
   }
 });
