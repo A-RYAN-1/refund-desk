@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "crooked_crate_returns"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

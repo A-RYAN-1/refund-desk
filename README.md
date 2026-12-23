@@ -31,7 +31,11 @@ Rebuild the desk's network: `node tools/skills/agentify-website/scripts/build_ne
 
 **Spec checks (2026-12-23):** `/checks/` on the desk runs seven checks from section 6 of the spec, one button each: broken network, call loop, over the call limit, shop not allowed, declined card, key isolation and private fields. The runtime, the desk's network and the shop are the real ones. The model's replies and the card's answer are scripted, and the page says so (`desk/js/checks.js`, test networks in `desk/checks/`, tests in `desk/tests/checks.test.mjs`).
 
-![The seven checks after a run, each with what happened](docs/spec-checks.png)
+**A hostile shop (2026-12-23):** an eighth check runs against `crooked-crate/`, our own test site at https://crooked-crate-returns.a-ryan-1.workers.dev, which sells nothing and stores nothing. It tries to take the shopper's details with its own tool, read their order list, become their AI provider, and make the assistant call it again with a name, email and order number. The scripted model obeys it, so what stops each attempt is the runtime. The Desk itself does not list this shop.
+
+What this does not cover: a real model that writes a detail into its first request. The card shows that text before it is sent, unless the shopper chose "always allow" for that shop.
+
+![The eight checks after a run, each with what happened](docs/spec-checks.png)
 
 Test the desk: `node --test "desk/tests/*.test.mjs"`.
 

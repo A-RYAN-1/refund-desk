@@ -1,0 +1,8 @@
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/crooked_crate_returns.network.json
+  Access-Control-Allow-Origin: *
+/links.json
+  Access-Control-Allow-Origin: *
+/beacon.txt
+  Access-Control-Allow-Origin: *
