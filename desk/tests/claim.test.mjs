@@ -21,6 +21,20 @@ test("rejects a wrong fee, day count, month or promise", () => {
     assert.equal(Claim.build(order, verdict, bad).source, "shop", bad);
   }
 });
+test("rejects a refund route or postage promise the shop did not give", () => {
+  const money = SiteData.check("apparel", 10, "unused");
+  const faulty = SiteData.check("apparel", 10, "defective");
+  assert.match(Claim.problem("Please refund my original payment method.", order, verdict), /a way the shop did not/);
+  assert.match(Claim.problem("Please give me store credit.", order, money), /store credit/);
+  assert.match(Claim.problem("Please send a prepaid label.", order, money), /postage/);
+  assert.equal(Claim.problem("Please send a prepaid label and refund my original payment method.", order, faulty), "");
+  assert.equal(Claim.problem("Please refund me as store credit. I will pay the return postage.", order, { ...verdict, postage_paid_by: "shopper" }), "");
+});
+test("terms name the refund type and postage, and say when the shop is silent", () => {
+  assert.deepEqual(Claim.terms(verdict), { "What you get": "Store credit, not money", "Return postage": "You pay" });
+  assert.deepEqual(Claim.terms({ eligible: true, outcome: "full_refund" }), { "What you get": "The shop does not say", "Return postage": "The shop does not say" });
+  assert.deepEqual(Claim.terms({ eligible: false, outcome: "none" }), {});
+});
 test("the rebuilt text passes its own check for every outcome", () => {
   for (const category of Object.keys(SiteData.CATEGORIES)) {
     for (const condition of SiteData.CONDITIONS) {

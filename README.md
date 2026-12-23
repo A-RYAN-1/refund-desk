@@ -11,6 +11,10 @@ Test: `node --test "merchant/tests/*.test.mjs"`. Rebuild a network: `node tools/
 
 **Claim text (2026-12-22):** "Draft claim" asks the shop's shared `check_return` read and writes the claim from its answer. A draft from the assistant is used only if every figure in it matches the shop and the ledger (`desk/js/claim.js`, tests in `desk/tests/claim.test.mjs`).
 
+**Money or store credit, and who pays postage (2026-12-23):** the shop's `check_return` answer now carries `refund_to` and `postage_paid_by`. The claim panel shows both, says so when a shop is silent, and rejects a draft that promises a refund route or free postage the shop did not give.
+
+![A claim for an opened camera: store credit, not money, and the shopper pays postage](docs/claim-terms.png)
+
 **Backup model (2026-12-23):** the desk uses the visitor's Otari key first. When Otari answers 402, 429 or a server error, or cannot be reached, the same request goes to Gemini on a backup key the visitor saves for that tab (`desk/js/fallback.js`, tests in `desk/tests/fallback.test.mjs`).
 
 ![The panel after one question: the request to the shop, what was checked for, and the answer](docs/evidence-panel.png)

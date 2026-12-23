@@ -23,6 +23,14 @@ test("worn footwear inside 7 days is exchange only", () => {
   assert.equal(SiteData.check("footwear", 5, "worn").outcome, "exchange_only");
   assert.equal(SiteData.check("footwear", 8, "worn").eligible, false);
 });
+test("each answer says where the refund goes and who pays postage", () => {
+  const terms = (...a) => { const r = SiteData.check(...a); return [r.refund_to, r.postage_paid_by]; };
+  assert.deepEqual(terms("apparel", 12, "unused"), ["original_payment", "shopper"]);
+  assert.deepEqual(terms("electronics", 10, "opened"), ["store_credit", "shopper"]);
+  assert.deepEqual(terms("sale_items", 10, "defective"), ["original_payment", "shop"]);
+  assert.deepEqual(terms("footwear", 5, "worn"), [null, "shopper"]);
+  assert.deepEqual(terms("apparel", 31, "unused"), [null, null]);
+});
 test("bad input is refused, not thrown", () => {
   assert.equal(SiteData.check("boats", 1, "unused").ok, false);
   assert.equal(SiteData.check("apparel", -1, "unused").ok, false);

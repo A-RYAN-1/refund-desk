@@ -66,6 +66,8 @@ export class App {
     const section = document.querySelector("#claim");
     section.hidden = false;
     document.querySelector("#claim-verdict").textContent = `${order.item}: ${verdict.reason}`;
+    document.querySelector("#claim-terms").replaceChildren(...Object.entries(Claim.terms(verdict)).map(([label, value]) =>
+      App.el("div", {}, App.el("dt", {}, label), App.el("dd", {}, value))));
     document.querySelector("#claim-source").textContent = claim.rejected
       ? `Rewritten from the shop's answer. ${claim.rejected}`
       : claim.source === "assistant" ? "Every figure here matches the shop's answer and your order." : "Written from the shop's answer.";
