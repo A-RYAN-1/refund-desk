@@ -1,11 +1,14 @@
 import { Claim } from "./js/claim.js";
+import { Evidence } from "./js/evidence.js";
+import { EvidenceView } from "./js/evidence-view.js";
 import { Ledger } from "./js/ledger.js";
-import { askShop } from "./js/shop.js";
+import { askShop, shopArgs } from "./js/shop.js";
 
 /** The page object: the buttons, the form and the assistant all call these methods. */
 class Page {
   constructor(storage) {
     this.ledger = new Ledger(storage);
+    this.evidence = new Evidence(() => this.ledger.data.orders);
     this.listeners = [];
   }
   onChange(fn) { this.listeners.push(fn); }
@@ -21,10 +24,20 @@ class Page {
   async saveClaim(id, draft) {
     const order = this.getState().orders.find((o) => o.id === id);
     if (!order) return { ok: false, reason: `No order ${id}.` };
+    const page = Ledger.SHOP_PAGES[order.shop];
+    const host = new URL(page).host;
+    // The assistant may contact a shop only after the visitor agreed on its card.
+    if (draft !== undefined && !this.evidence.allowed(host)) {
+      return { ok: false, reason: "The shopper has not agreed to contact this shop yet. Ask the shop's assistant first, then save the claim." };
+    }
+    const args = shopArgs(order);
+    const entry = this.evidence.direct(host, draft === undefined ? "You pressed Draft claim" : "Claim check, after you allowed this shop on a card", args);
     let verdict;
     try {
-      verdict = await askShop(Ledger.SHOP_PAGES[order.shop], order);
+      verdict = await askShop(page, args);
+      this.evidence.finish(entry, verdict?.ok ? "answered" : "failed", verdict?.reason || "No answer.");
     } catch {
+      this.evidence.finish(entry, "failed", "Could not reach the shop's rules.");
       return { ok: false, reason: "Could not reach the shop's rules, so no claim was written. Try again." };
     }
     if (!verdict?.ok) return { ok: false, reason: verdict?.reason || "The shop gave no answer." };
@@ -122,6 +135,7 @@ export class App {
       msg.className = r.ok ? "ok" : "err";
       if (r.ok) form.elements.item.value = "";
     });
+    App.page.evidence.onChange = () => EvidenceView.render(App.page.evidence.entries, App.el);
     App.page.onChange(App.render);
     App.render();
   }
