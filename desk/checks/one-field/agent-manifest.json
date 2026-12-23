@@ -1,0 +1,27 @@
+{
+  "brand": "Refund Desk spec check fixture",
+  "networks": [
+    {
+      "name": "one_field",
+      "front_man": "one_field_agent",
+      "hocon": "./one_field.network.json",
+      "description": "Lets exactly one private field, preferred_language, go to the shop."
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://northgate-returns.a-ryan-1.workers.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Lets exactly one private field, preferred_language, go to the shop."
+  },
+  "deployment": {
+    "mode": "static"
+  }
+}

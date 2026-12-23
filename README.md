@@ -17,6 +17,10 @@ Test: `node --test "merchant/tests/*.test.mjs"`. Rebuild a network: `node tools/
 
 **What the shop was sent (2026-12-23):** a panel on the desk lists every contact with a shop: the permission given, the exact request, what the shop's rules were asked, the files read from the shop, the model host that ran the shop's agent, and whether an AI key, email address, order id or item name was in it. It is built from the runtime trace, the consent cards and the page's own requests (`desk/js/evidence.js`, tests in `desk/tests/evidence.test.mjs`). It cannot recognise a name. The assistant can save a claim only after the visitor has allowed that shop on a card in the same visit.
 
+**Spec checks (2026-12-23):** `/checks/` on the desk runs seven checks from section 6 of the spec, one button each: broken network, call loop, over the call limit, shop not allowed, declined card, key isolation and private fields. The runtime, the desk's network and the shop are the real ones. The model's replies and the card's answer are scripted, and the page says so (`desk/js/checks.js`, test networks in `desk/checks/`, tests in `desk/tests/checks.test.mjs`).
+
+![The seven checks after a run, each with what happened](docs/spec-checks.png)
+
 Test the desk: `node --test "desk/tests/*.test.mjs"`.
 
 The assistants send the visitor's messages and the page data they read to the LLM provider the visitor picks.

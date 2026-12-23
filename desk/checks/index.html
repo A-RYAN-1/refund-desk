@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec checks: Refund Desk</title>
+<meta name="description" content="Seven safety checks from the open agentic web spec. Press a button to run each one in your browser.">
+<link rel="stylesheet" href="../styles.css">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><strong>Refund Desk</strong><a href="../">Back to the Desk</a></div></header>
+<main class="wrap">
+<h1>Does it really stop?</h1>
+<p class="lead">Seven checks from section 6 of the <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md">open agentic web spec</a>. Press Run and see what happened. You need no AI key.</p>
+<p class="note"><strong>What is real here:</strong> the runtime, the Desk's network and the live shop on its own site. <strong>What is scripted:</strong> the AI model's replies, so each check runs the same way every time, and the answer on the permission card, which each result shows. Four checks use small test networks made for this page.</p>
+<div class="check-all"><button id="run-all" type="button">Run all seven</button><span id="summary" role="status"></span></div>
+<ul id="checks" class="orders"></ul>
+<noscript>These checks run in your browser and need JavaScript.</noscript>
+</main>
+<footer class="wrap small">The spec's other checks, two agents on a public site, a real model and a shop's network on a second site, run on <a href="../">the Desk itself</a>.</footer>
+</body>
+</html>

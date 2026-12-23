@@ -1,0 +1,40 @@
+{
+  "metadata": {
+    "description": "Lets exactly one private field, preferred_language, go to the shop."
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 12,
+  "tools": [
+    {
+      "name": "one_field_agent",
+      "function": {
+        "description": "Asks the shop and passes one named field.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The request."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "Test agent for the spec checks page. Call your tools, then report what they said.",
+      "tools": [
+        "https://northgate-returns.a-ryan-1.workers.dev/northgate_returns"
+      ],
+      "allow": {
+        "to_downstream": {
+          "sly_data": [
+            "preferred_language"
+          ]
+        }
+      }
+    }
+  ]
+}

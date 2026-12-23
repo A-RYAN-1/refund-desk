@@ -20,3 +20,15 @@ button[type=submit]{min-height:44px;background:#0b5d4b;color:#fff;border:0;borde
 .evidence-card dd { white-space: pre-line; }
 .evidence-card dt { font-size: 13px; color: #59636e; }
 .evidence-card ul { padding-left: 20px; }
+.top a { color: #fff; min-height: 44px; display: inline-flex; align-items: center; }
+.check p { text-wrap: pretty; max-width: 75ch; }
+.note { max-width: 60ch; background: #fff; border: 1px solid #d0d7de; border-radius: 10px; padding: 12px 14px; }
+.check-all { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 16px 0; }
+.check-all button, .check-head button { min-height: 44px; min-width: 88px; padding: 0 16px; background: #0b5d4b; color: #fff; border: 0; border-radius: 6px; font: inherit; cursor: pointer; }
+.check-all button:disabled, .check-head button:disabled { background: #59636e; cursor: default; }
+.check-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.check h2 { margin: 0; font-size: 17px; }
+.evidence-card .check-status { margin: 8px 0 4px; font-weight: 600; }
+.check details { margin-top: 8px; }
+.check summary { cursor: pointer; padding: 10px 0; }
+.check pre { max-height: 320px; overflow: auto; font-size: 12px; background: #f4f7f6; padding: 10px; white-space: pre-wrap; }
