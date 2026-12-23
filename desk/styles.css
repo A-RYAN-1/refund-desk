@@ -29,7 +29,7 @@ button[type=submit]{min-height:44px;background:#0b5d4b;color:#fff;border:0;borde
 .check-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
 .check h2 { margin: 0; font-size: 17px; }
 .evidence-card .check-status { margin: 8px 0 4px; font-weight: 600; }
-.check li { max-width: 75ch; }
+.check > p, .check li { max-width: 56ch; }
 .check details { margin-top: 8px; }
 .check summary { cursor: pointer; padding: 10px 0; }
 .check pre { max-height: 320px; overflow: auto; font-size: 12px; background: #f4f7f6; padding: 10px; white-space: pre-wrap; }
