@@ -23,17 +23,26 @@ export class SiteData {
   /** Restocking fee for an opened electronics item, as a share of the price. */
   static RESTOCK_PERCENT = 15;
 
+  /** Where the money goes and who pays return postage, in words for the page and the general policy read. */
+  static REFUND_NOTE = "Refunds go back to the original payment method, except opened electronics, which are refunded as store credit.";
+  static POSTAGE_NOTE = "You pay return postage, unless the item is defective. Then we pay it.";
+
   /** Ask the shop's rules whether an item can go back.
    * :param category: A key of CATEGORIES.
    * :param days: Whole days since the item was delivered.
    * :param condition: One of CONDITIONS.
-   * :return: {ok, eligible, outcome, reason, fee_percent, days_left} or {ok:false, reason} on bad input. */
+   * :return: {ok, eligible, outcome, reason, fee_percent, days_left, refund_to, postage_paid_by} or {ok:false, reason} on bad input.
+   *   refund_to is original_payment, store_credit or null; postage_paid_by is shop, shopper or null. */
   static check(category, days, condition) {
     const cat = SiteData.CATEGORIES[category];
     if (!cat) return { ok: false, reason: `Unknown category "${category}". Use one of: ${Object.keys(SiteData.CATEGORIES).join(", ")}.` };
     if (!SiteData.CONDITIONS.includes(condition)) return { ok: false, reason: `Unknown condition "${condition}". Use one of: ${SiteData.CONDITIONS.join(", ")}.` };
     if (!Number.isInteger(days) || days < 0 || days > 3650) return { ok: false, reason: "days must be a whole number of days since delivery, 0 or more." };
-    const out = (eligible, outcome, reason, fee = 0, left = null) => ({ ok: true, category, eligible, outcome, reason, fee_percent: fee, days_left: left });
+    const out = (eligible, outcome, reason, fee = 0, left = null) => ({
+      ok: true, category, eligible, outcome, reason, fee_percent: fee, days_left: left,
+      refund_to: { full_refund: "original_payment", refund_with_fee: "store_credit" }[outcome] || null,
+      postage_paid_by: !eligible ? null : condition === "defective" ? "shop" : "shopper",
+    });
     if (category === "gift_cards") return out(false, "none", "Gift cards are never returnable.");
     if (condition === "defective") {
       const left = SiteData.DEFECT_WINDOW_DAYS - days;

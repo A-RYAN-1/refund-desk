@@ -34,22 +34,37 @@ export class Claim {
     // "may" is left out of the check: it is far more often the verb.
     const other = Claim.MONTHS.find((m) => m !== "may" && m !== month && new RegExp(`\\b${m}\\b`, "i").test(draft));
     if (other) return "The draft names a month that is not the delivery month.";
+    if (verdict.refund_to !== "store_credit" && /store credit|voucher/i.test(draft.replaceAll(order.item, ""))) return "The draft mentions store credit, which the shop did not state.";
+    if (verdict.refund_to !== "original_payment" && /original (?:form of )?payment|\b(?:my|the) (?:\w+ )?(?:card|bank account)\b/i.test(draft.replace(/gift card/gi, ""))) return "The draft asks for the money back a way the shop did not state.";
+    if (verdict.postage_paid_by !== "shop" && /free returns?\b|prepaid|(?<!\bI(?: will| can|'ll)? )\b(?:cover|pay)(?: for)? (?:the |my )?(?:return )?(?:postage|shipping)/i.test(draft)) return "The draft says the shop pays return postage, which it did not state.";
     if (verdict.outcome !== "full_refund" && /full refund/i.test(draft)) return "The draft promises a full refund the shop did not.";
     return "";
   }
 
+  /** The two facts shoppers miss most, as {label: value}. Says so when the shop is silent. */
+  static terms(verdict) {
+    if (!verdict.eligible) return {};
+    const silent = "The shop does not say";
+    const postage = { shop: "The shop pays", shopper: "You pay" }[verdict.postage_paid_by] || silent;
+    if (verdict.outcome === "exchange_only") return { "What you get": "An exchange, no refund", "Return postage": postage };
+    const refund = { original_payment: "Money, to your original payment method", store_credit: "Store credit, not money" }[verdict.refund_to] || silent;
+    return { "What you get": refund, "Return postage": postage };
+  }
+
   /** The claim written from the shop's answer alone. */
   static template(order, verdict) {
+    const to = { original_payment: " to my original payment method", store_credit: " as store credit" }[verdict.refund_to] || "";
+    const postage = verdict.eligible && verdict.postage_paid_by === "shop" ? " Please send me a prepaid return label." : "";
     const ask = !verdict.eligible
       ? "I understand your policy may not cover this, and I am asking you to review it."
       : verdict.outcome === "exchange_only" ? "Please arrange an exchange."
-      : verdict.outcome === "refund_with_fee" ? `Please accept the return and refund me, less your ${verdict.fee_percent} percent fee.`
-      : "Please accept the return and refund me.";
+      : verdict.outcome === "refund_with_fee" ? `Please accept the return and refund me${to}, less your ${verdict.fee_percent} percent fee.`
+      : `Please accept the return and refund me${to}.`;
     return [
       "Hello,",
       `I would like to return my ${order.item}, delivered on ${order.deliveredOn}. Its condition is: ${order.condition}.`,
       `Your returns policy says: ${verdict.reason}`,
-      ask,
+      ask + postage,
       "Order number: [order number]",
       "Thank you,\n[your name]",
     ].join("\n\n");

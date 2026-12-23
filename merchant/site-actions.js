@@ -11,7 +11,7 @@ class SiteActions {
   static readStateAction() {
     return {
       name: "get_site_state",
-      description: "Read the shop's return policy: each category with its return window in days and note, the item conditions, the defect window and the restocking fee. Call it before explaining the policy in general. It has nothing about any shopper or order.",
+      description: "Read the shop's return policy: each category with its return window in days and note, the item conditions, the defect window, the restocking fee, where refunds go and who pays return postage. Call it before explaining the policy in general. It has nothing about any shopper or order.",
       effect: "read",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       execute: () => App.page.getState(),
@@ -21,7 +21,7 @@ class SiteActions {
   static checkReturnAction() {
     return {
       name: "check_return",
-      description: "Apply the shop's rules to one item. Give the category id, the whole days since delivery and the condition. Returns eligible, the outcome (full_refund, refund_with_fee, exchange_only or none), the reason, the fee percent and the days left. Call it for any 'can I return this' question; never work out eligibility yourself.",
+      description: "Apply the shop's rules to one item. Give the category id, the whole days since delivery and the condition. Returns eligible, the outcome (full_refund, refund_with_fee, exchange_only or none), the reason, the fee percent, the days left, refund_to (original_payment, store_credit or null) and postage_paid_by (shop, shopper or null). Call it for any 'can I return this' question; never work out eligibility yourself.",
       effect: "read",
       inputSchema: {
         type: "object",

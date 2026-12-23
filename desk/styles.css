@@ -32,3 +32,6 @@ button[type=submit]{min-height:44px;background:#0b5d4b;color:#fff;border:0;borde
 .check details { margin-top: 8px; }
 .check summary { cursor: pointer; padding: 10px 0; }
 .check pre { max-height: 320px; overflow: auto; font-size: 12px; background: #f4f7f6; padding: 10px; white-space: pre-wrap; }
+.terms { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 0 0 12px; }
+.terms dt { font-size: 14px; color: #59636e; }
+.terms dd { margin: 0; font-weight: 600; }
