@@ -7,6 +7,7 @@
 // live URL mode.
 import { App } from "./script.js";
 import { Fallback } from "./js/fallback.js";
+import { Ledger } from "./js/ledger.js";
 
 /**
  * Boots the browser runtime in the page's assistant section.
@@ -223,7 +224,7 @@ export class AssistantMount {
       if (!check.ok) {
         return { refusal: check.reason };
       }
-      return { "Item": check.order.item, "Shop": "Northgate Outfitters", "Note": args.note };
+      return { "Item": check.order.item, "Shop": Ledger.SHOPS[check.order.shop].name, "Note": args.note };
     }
     return {};
   }

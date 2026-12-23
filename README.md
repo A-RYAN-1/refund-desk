@@ -1,13 +1,21 @@
 # refund-desk
 
-Entry for the Open Agentic Web Challenge. Two open agentic websites on two origins:
+Entry for the Open Agentic Web Challenge. A shopper keeps their orders in their own browser and asks each shop's own returns agent whether an item can go back. Live: https://refund-desk.a-ryan-1.workers.dev
 
-- `merchant/` Northgate Outfitters (a fictional shop). Publishes the network `northgate_returns` and shares two public reads (return rules) through its action bridge. Live: https://northgate-returns.a-ryan-1.workers.dev
-- `desk/` Refund Desk, the shopper-side site (in progress). Loads the merchant's network after the shopper consents and runs it in their browser on their own key.
+`desk/` is the shopper's site. It loads a shop's agent network after the shopper agrees on a card, and runs it in their browser on their own key. It asks two shops, both invented, both built by `return-policy-kit` from one policy file each:
+
+| Shop | Live | Sells |
+|---|---|---|
+| Northgate Outfitters | https://northgate-returns.a-ryan-1.workers.dev | outdoor clothing and gear |
+| Alder & Pine | https://alder-pine-returns.a-ryan-1.workers.dev | home goods |
 
 `tools/` holds the official agentify-website skill and conformance check (Apache-2.0, from cognizant-ai-labs/agentic-web; see `tools/UPSTREAM-LICENSE-Apache-2.0.txt`). Each site carries a copy of the official browser runtime unchanged.
 
-Test: `node --test "merchant/tests/*.test.mjs"`. Rebuild a network: `node tools/skills/agentify-website/scripts/build_network.mjs merchant/northgate_returns.hocon --manifest merchant/agent-manifest.json`.
+Rebuild the desk's network: `node tools/skills/agentify-website/scripts/build_network.mjs desk/refund_desk.hocon --manifest desk/agent-manifest.json`.
+
+**Each order asks its own shop (2026-12-23):** an order belongs to one shop and uses that shop's categories. The assistant asks only that shop, with one permission card per shop, and one shop is never told about the other. The shops live in one table in `desk/js/ledger.js`; a test fails if the network, its card labels or the allowed list name different shops.
+
+![Two orders from two shops, and the form](docs/two-shops.png)
 
 **Claim text (2026-12-22):** "Draft claim" asks the shop's shared `check_return` read and writes the claim from its answer. A draft from the assistant is used only if every figure in it matches the shop and the ledger (`desk/js/claim.js`, tests in `desk/tests/claim.test.mjs`).
 

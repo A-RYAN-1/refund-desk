@@ -1,10 +1,18 @@
 /** The shopper's order ledger. Pure logic over a storage object, so Node tests can run it. */
 export class Ledger {
   static KEY = "refund-desk.orders.v1";
-  static CATEGORIES = { apparel: "Apparel", footwear: "Footwear", electronics: "Electronics", outdoor_gear: "Outdoor gear", sale_items: "Sale items", gift_cards: "Gift cards" };
   static CONDITIONS = ["unused", "opened", "worn", "defective"];
-  static SHOPS = { northgate: "Northgate Outfitters" };
-  static SHOP_PAGES = { northgate: "https://northgate-returns.a-ryan-1.workers.dev/" };
+  /** Each shop the desk can ask. assistant is the tool name the runtime gives that shop's network. */
+  static SHOPS = {
+    northgate: {
+      name: "Northgate Outfitters", page: "https://northgate-returns.a-ryan-1.workers.dev/", assistant: "northgate_returns",
+      categories: { apparel: "Apparel", footwear: "Footwear", electronics: "Electronics", outdoor_gear: "Outdoor gear", sale_items: "Sale items", gift_cards: "Gift cards" },
+    },
+    "alder-pine": {
+      name: "Alder & Pine", page: "https://alder-pine-returns.a-ryan-1.workers.dev/", assistant: "alder_pine_returns",
+      categories: { furniture: "Furniture", bedding: "Bedding", kitchenware: "Kitchenware", lighting: "Lighting", clearance: "Clearance", made_to_order: "Made to order" },
+    },
+  };
 
   /** :param storage: an object with getItem/setItem (localStorage or a stand-in). :param clock: () => Date. */
   constructor(storage, clock = () => new Date()) {
@@ -33,8 +41,8 @@ export class Ledger {
     return {
       version: this.data.version,
       today: this.clock().toISOString().slice(0, 10),
-      shops: Object.entries(Ledger.SHOPS).map(([id, name]) => ({ id, name, returnsPage: Ledger.SHOP_PAGES[id] })),
-      orders: this.data.orders.map((o) => ({ ...o, days_since_delivery: this.daysSince(o.deliveredOn) })),
+      shops: Object.entries(Ledger.SHOPS).map(([id, s]) => ({ id, name: s.name, returnsPage: s.page, categories: Object.keys(s.categories) })),
+      orders: this.data.orders.map((o) => ({ ...o, days_since_delivery: this.daysSince(o.deliveredOn), ask: Ledger.SHOPS[o.shop].assistant })),
     };
   }
 
@@ -44,7 +52,8 @@ export class Ledger {
     const item = String(a.item ?? "").trim();
     if (!item || item.length > 80) return bad("item", "Item needs 1 to 80 characters.");
     if (!Object.hasOwn(Ledger.SHOPS, a.shop)) return bad("shop", `Shop must be one of: ${Object.keys(Ledger.SHOPS).join(", ")}.`);
-    if (!Object.hasOwn(Ledger.CATEGORIES, a.category)) return bad("category", `Category must be one of: ${Object.keys(Ledger.CATEGORIES).join(", ")}.`);
+    const { name, categories } = Ledger.SHOPS[a.shop];
+    if (!Object.hasOwn(categories, a.category)) return bad("category", `Category for ${name} must be one of: ${Object.keys(categories).join(", ")}.`);
     if (!Ledger.CONDITIONS.includes(a.condition)) return bad("condition", `Condition must be one of: ${Ledger.CONDITIONS.join(", ")}.`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(a.deliveredOn ?? "") || Number.isNaN(Date.parse(a.deliveredOn))) return bad("deliveredOn", "Delivery date must be YYYY-MM-DD.");
     if (this.daysSince(a.deliveredOn) < 0) return bad("deliveredOn", "Delivery date cannot be in the future.");

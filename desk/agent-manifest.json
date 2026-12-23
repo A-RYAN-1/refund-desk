@@ -23,7 +23,8 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "https://northgate-returns.a-ryan-1.workers.dev"
+    "https://northgate-returns.a-ryan-1.workers.dev",
+    "https://alder-pine-returns.a-ryan-1.workers.dev"
   ],
   "peer_policy": {
     "mode": "closed",

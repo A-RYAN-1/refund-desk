@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import test from "node:test";
 import { Ledger } from "../js/ledger.js";
 
@@ -21,6 +22,22 @@ test("refuses bad input without changing anything", () => {
   assert.equal(l.getState().orders.length, 0);
   assert.equal(l.getState().version, 0);
 });
+test("each shop has its own categories and its own assistant", () => {
+  const l = new Ledger(mem(), clock);
+  assert.match(l.addOrder({ ...good, shop: "alder-pine" }).reason, /Alder & Pine must be one of: furniture/);
+  assert.equal(l.addOrder({ ...good, category: "furniture" }).field, "category");
+  l.addOrder(good);
+  l.addOrder({ ...good, item: "Armchair", shop: "alder-pine", category: "furniture" });
+  assert.deepEqual(l.getState().orders.map((o) => o.ask), ["northgate_returns", "alder_pine_returns"]);
+});
+test("the network, its card labels and the allowed list name exactly the ledger's shops", () => {
+  const read = (file) => JSON.parse(fs.readFileSync(new URL(`../${file}`, import.meta.url)));
+  const network = read("refund_desk.network.json");
+  const urls = Object.values(Ledger.SHOPS).map((s) => s.page + s.assistant);
+  assert.deepEqual(network.tools[0].tools.filter((t) => t.startsWith("https:")), urls);
+  assert.deepEqual(Object.keys(network.link_labels), urls);
+  assert.deepEqual(read("agent-manifest.json").allowed_peers, Object.values(Ledger.SHOPS).map((s) => new URL(s.page).origin));
+});
 test("persists through storage", () => {
   const s = mem();
   new Ledger(s, clock).addOrder(good);
@@ -39,5 +56,5 @@ test("filing is checked, versioned and happens once", () => {
 test("the ledger stores no personal fields", () => {
   const l = new Ledger(mem(), clock);
   l.addOrder({ ...good, name: "A", email: "a@b.c" });
-  assert.deepEqual(Object.keys(l.getState().orders[0]).sort(), ["category", "claim", "condition", "days_since_delivery", "deliveredOn", "id", "item", "price", "shop"]);
+  assert.deepEqual(Object.keys(l.getState().orders[0]).sort(), ["ask", "category", "claim", "condition", "days_since_delivery", "deliveredOn", "id", "item", "price", "shop"]);
 });

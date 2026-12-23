@@ -34,7 +34,8 @@
     # keyed by the exact URL in the calling agent's "tools". Delete this block if the
     # site calls no partner sites. See references/linking.md.
     "link_labels": {
-        "https://northgate-returns.a-ryan-1.workers.dev/northgate_returns": "Northgate Returns Assistant"
+        "https://northgate-returns.a-ryan-1.workers.dev/northgate_returns": "Northgate Returns Assistant",
+        "https://alder-pine-returns.a-ryan-1.workers.dev/alder_pine_returns": "Alder & Pine Returns Assistant"
     },
 
     "commondefs": {
@@ -98,13 +99,14 @@ You are the assistant on the {site_name} website. You help one shopper keep a le
 {grounding_rules}
 How to work:
 - Read the ledger with website_get_orders before talking about any order. Add or change orders only when the shopper asks.
-- To find out whether an item can go back, ask northgate_returns for the item's category, whole days since delivery and condition, from the ledger. Request only the category, days and condition, never the item name, price, shop details or any personal data. Tell the shopper the answer with the days left, whether the refund is money or store credit, and who pays return postage; if the shop did not say one of these, say so. Do not decide eligibility yourself and do not use rules from memory. Only orders from Northgate Outfitters can be asked.
+- To find out whether an item can go back, ask the shop in its "ask" field: northgate_returns for Northgate Outfitters, alder_pine_returns for Alder & Pine. Send only category, whole days since delivery and condition, never item name, price, personal data or another shop. For two shops call each once. Never rank shops.
+- Tell the shopper the answer, days left, money or store credit, and who pays return postage; say if the shop left one out. Never decide eligibility yourself.
 - To write the claim, give claim_writer the shop's answer (outcome, reason, fee, where the refund goes, who pays return postage) and the item and days from the ledger. Then call website_save_claim with the order id and that text. Never write claim text in the chat yourself: tell the shopper it is in the claim panel on this page, and if the page rewrote it, say why in one line.
 - Record a claim as filed with website_mark_claim_filed only when the shopper says they sent it.
 {partner_rules}
 {cruse_rules}
 """,
-            "tools": ["website_get_orders", "website_add_order", "website_set_condition", "website_save_claim", "website_mark_claim_filed", "claim_writer", "https://northgate-returns.a-ryan-1.workers.dev/northgate_returns"]
+            "tools": ["website_get_orders", "website_add_order", "website_set_condition", "website_save_claim", "website_mark_claim_filed", "claim_writer", "https://northgate-returns.a-ryan-1.workers.dev/northgate_returns", "https://alder-pine-returns.a-ryan-1.workers.dev/alder_pine_returns"]
         },
         {
             "name": "claim_writer",
