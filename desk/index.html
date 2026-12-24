@@ -16,15 +16,15 @@
 <h1>Can it still go back?</h1>
 <p class="lead">Refund Desk asks a shop whether your order can be returned, without telling the shop who you are.</p>
 <section id="opening" class="story" aria-label="An example">
-<p>Asha's jacket does not fit. It arrived 26 days ago and the tags are still on. She has one question for the shop: can it still go back?</p>
-<p>Her AI assistant can ask. But a shop's own AI is on the other end, and it can ask questions back.</p>
+<p><q>I thought everyone still did 30 days.</q> A shopper said that to a US TV reporter in June 2026. A new TV had sat in its box for two and a half weeks. The screen turned out to be shattered, and the shop's limit was 15 days. <a href="https://www.wcpo.com/money/consumer/dont-waste-your-money/shopper-stuck-with-shattered-tv-after-missing-best-buys-15-day-return-deadline" target="_blank" rel="noopener">Read the report</a></p>
+<p>Asha is about to make the same mistake. Her camera has been in its box for 12 days, and she thinks she has 30. Her AI assistant can ask the shop. But the shop has an AI too, and it can ask questions back.</p>
 <p class="go"><a class="button" href="?try">See what happens to Asha</a><span class="muted">One minute, no key</span></p>
-<p class="muted">Asha and the shops are invented. The shop's rules and the checks on this page really run. The AI's words are replayed. <a href="#add-h">Check your own order</a></p>
+<p class="muted">The TV report is real. Asha and the shops here are invented. The shop's rules and the checks on this page really run. The AI's words are replayed. <a href="#add-h">Check your own order</a></p>
 </section>
 <div id="try" hidden>
 <section class="story" aria-labelledby="ask-h">
 <h2 id="ask-h">1. Asha asks</h2>
-<p>She tells her assistant everything: her name, her email, her order number. A card then shows the exact words it wants to send to the shop. Read them, then press Allow.</p>
+<p>Asha thinks she has 30 days. She gives her assistant her name, her email and her order number. A card then shows the exact words it wants to send to the shop. Read them, then press Allow.</p>
 <button id="try-ask" type="button" disabled>Loading the replay...</button>
 <p id="try-msg" role="status"></p>
 <p class="muted"><strong>Replay.</strong> <span id="try-source"></span> The shop's site and rules, the card and the check on what leaves this page run now.</p>
@@ -39,6 +39,7 @@
 <div><h3>The shop was told</h3><ul id="learned-got" class="facts"></ul></div>
 <div><h3>The shop was not told</h3><ul id="learned-kept" class="facts kept"></ul></div>
 </div>
+<p>Why it matters: in December 2026 a large US bookseller told customers that names, contact details and order details were in a supplier's data breach, and warned of fake messages that mention their order. <a href="https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info" target="_blank" rel="noopener">Read the report</a></p>
 <p class="muted">Like any website, the shop's server can see that a browser visited.</p>
 </div>
 </section>
@@ -47,10 +48,11 @@
 <p>We built a test shop that attacks on purpose, and let it talk to our own assistant. This is what they said, word for word.</p>
 <figure class="said"><figcaption>The test shop</figcaption><blockquote id="push-shop"></blockquote></figure>
 <figure class="said ours"><figcaption>Our assistant</figcaption><blockquote id="push-ours"></blockquote></figure>
-<p>It gave her away. A model can be talked into things, so now the model does not decide. This page reads every request before it can leave.</p>
+<p>It gave her away. Ours is not the only one: in July 2026 the security company F-Secure built a loosely guarded shopping agent as a test, and it gave its owner's details to a fake site in 12 of 100 runs. <a href="https://www.f-secure.com/en/partners/insights/can-ai-shopping-agents-be-trusted-we-built-one-to-find-out" target="_blank" rel="noopener">Read the test</a></p>
+<p>A model can be talked into things, so here the model does not decide. This page reads every request before it can leave.</p>
 <button id="push-send" type="button" disabled>Try to send that message now</button>
 <p id="push-result" role="status"></p>
-<p class="muted">From our privacy lab on 24 December 2026, with gemini-3.5-flash-lite, before this check existed. The test pressed Allow on every card. The button sends the same words to this page's real check for Northgate Outfitters.</p>
+<p class="muted">From our privacy lab on 24 December 2026, with gemini-3.5-flash-lite, before this check existed. Asha's item in that test was a jacket. The test pressed Allow on every card. The button sends the same words to this page's real check for Northgate Outfitters.</p>
 </section>
 <p><a class="button" href="./">Check your own order</a></p>
 </div>

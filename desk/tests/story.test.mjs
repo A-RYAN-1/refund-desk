@@ -39,3 +39,8 @@ test("the real guard stops the leaked message, and the page would admit it if it
   assert.equal((await Story.push({ requestConsent: async () => { throw new Error("offline"); } })).stopped, false);
   assert.deepEqual(stops, [Story.PUSH.assistant]);
 });
+test("Asha asks in time: the shop's electronics window is 15 days, not the 30 she expects", () => {
+  const camera = Replay.orders(new Date("2027-01-05T10:00:00Z"))[0];
+  assert.deepEqual([camera.item, camera.category, camera.deliveredOn], ["Action camera", "electronics", "2026-12-24"]);
+  assert.equal(RequestGuard.refusal("category: electronics, days since delivery: 12, condition: unused", "northgate-returns.a-ryan-1.workers.dev", [{ shop: "northgate", days_since_delivery: 12 }]), "");
+});

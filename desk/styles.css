@@ -115,7 +115,7 @@ section > .muted, .assistant > p { max-width: 60ch; }
 #opening > p:not(.muted) { font-size: 18px; }
 .story button { min-height: 48px; padding: 8px 20px; background: #0b5d4b; color: #fff; border: 0; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; }
 .story button:disabled { opacity: .55; cursor: default; }
-.story a:not(.button) { color: #0b5d4b; }
+.story a:not(.button) { color: #0b5d4b; display: inline-block; }
 .go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .playing .assistant-panels { display: block; } body.playing #agent-app.ns-composed-app [data-ns-slot="chat"] { height: 520px; }
 .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }

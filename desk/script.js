@@ -78,7 +78,7 @@ export class App {
     section.className = s.can ? "claim can" : "claim cannot";
     document.querySelector("#claim-item").textContent = `${order.item}, ${shop.name}`;
     document.querySelector("#claim-h").textContent = s.headline;
-    document.querySelector("#claim-verdict").textContent = s.can ? verdict.reason : `${verdict.reason} You can still ask the shop to review it.`;
+    document.querySelector("#claim-verdict").textContent = s.can ? verdict.reason : `${verdict.reason} This is the shop's own rule. The law where you live may give you longer, above all for a faulty item, so you can still ask the shop to review it.`;
     document.querySelector("#claim-span").replaceChildren(...(s.span ? [App.spanBar(order, verdict, s)] : []));
     document.querySelector("#claim-bill").replaceChildren(...s.bill.map(([label, value]) =>
       App.el("div", {}, App.el("dt", {}, label), App.el("dd", {}, value))));

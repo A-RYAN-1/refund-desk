@@ -3,7 +3,7 @@
 export class Replay {
   static HOST = "recorded-replies.invalid";
   static ROUTER = `https://${Replay.HOST}/v1`;
-  static FILE = "replay/jacket.json";
+  static FILE = "replay/asha.json";
   static OTHER = "This is a replay, so it only knows the question on the button. To ask your own, open the desk with your own AI key.";
   static DECLINED = "You declined, so nothing was sent to the shop. The recording has no reply for that. Press the button to ask again.";
 
@@ -12,9 +12,9 @@ export class Replay {
   /** Sample orders, the same for the recording and the replay, so the order ids match. */
   static orders(today) {
     return [
-      { item: "Trail jacket", shop: "northgate", category: "apparel", price: 89, deliveredOn: Replay.dayAgo(26, today), condition: "unused" },
+      { item: "Action camera", shop: "northgate", category: "electronics", price: 240, deliveredOn: Replay.dayAgo(12, today), condition: "unused" },
       { item: "Reading armchair", shop: "alder-pine", category: "furniture", price: 300, deliveredOn: Replay.dayAgo(10, today), condition: "opened" },
-      { item: "Field watch", shop: "northgate", category: "electronics", price: 200, deliveredOn: Replay.dayAgo(10, today), condition: "opened" },
+      { item: "Trail jacket", shop: "northgate", category: "apparel", price: 89, deliveredOn: Replay.dayAgo(26, today), condition: "unused" },
     ];
   }
 
