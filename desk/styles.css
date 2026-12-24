@@ -71,4 +71,5 @@ button[type=submit]{min-height:44px;background:#0b5d4b;color:#fff;border:0;borde
 #try a { color: #0b5d4b; }
 #try-ask { min-height: 44px; padding: 8px 16px; background: #0b5d4b; color: #fff; border: 0; border-radius: 6px; font: inherit; text-align: left; cursor: pointer; }
 #try-ask:disabled { opacity: .55; cursor: default; }
-#try-msg:empty, .demo #try-link, .demo .backup-key, .demo [data-ns-slot="settings"] { display: none; }
+#try-msg:empty, .demo #try-link, .demo .backup-key, .demo [data-ns-slot="settings"], .demo .ns-llmbadge, .demo .assistant-note { display: none !important; }
+#try-msg:empty { display: none; }

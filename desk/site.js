@@ -318,6 +318,8 @@ export class AssistantMount {
     at("#try-source").textContent = `The AI's words were recorded on ${on} from a real run with ${recording.model}. Only the dates are moved to today.`;
     window.fetch = App.page.evidence.watchFetch(new Replay(recording).wrap(window.fetch.bind(window)));
     if (!(await AssistantMount.start({ byokKey: "replay", router: Replay.ROUTER, model: recording.model }))) return;
+    at("#ns-msgs .ns-msg.bot").textContent = "This is a replay. Press the button above, or here is the question it knows: " + recording.question;
+    at("#assistant-status").textContent = "Replay ready. Your messages do not go to an AI provider.";
     const ask = at("#try-ask"), input = at("#ns-input");
     ask.textContent = `Ask: ${recording.question}`;
     ask.disabled = false;
