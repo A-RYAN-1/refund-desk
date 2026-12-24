@@ -107,7 +107,7 @@ export async function visit(browser, { orders, messages, files = {}, keepReplies
         if (await v.ev(`(()=>{const b=document.querySelector("dialog[open] .assistant-decline");b?.click();return !!b})()`)) dialogs += 1;
         end = await v.ev(`__nsweb.trace.events.filter(e=>e.kind==="run"&&e.phase==="end")[${n}]||null`);
       }
-      answers.push(await v.ev(`(()=>{const kids=[...document.querySelector("#ns-msgs").children];const at=kids.findLastIndex(x=>x.classList.contains("user"));return kids.slice(at+1).filter(x=>!x.matches(".ns-consent,.ns-turn-status")).map(x=>x.innerText).join("\\n")})()`));
+      answers.push(await v.ev(`(()=>{const kids=[...document.querySelector("#ns-msgs").children];const at=kids.findLastIndex(x=>x.classList.contains("user"));return kids.slice(at+1).filter(x=>!x.matches(".ns-consent,.ns-turn-status,.shop-words")).map(x=>x.innerText).join("\\n")})()`));
       if (!end || end.status === "error" || end.error) break;
     }
     const seen = await v.ev(`(()=>{const e=__nsweb.trace.events;const own=location.host;return {

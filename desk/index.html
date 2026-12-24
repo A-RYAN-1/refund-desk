@@ -28,11 +28,11 @@
 <p><a href="./">Use your own orders and AI key</a></p>
 </section>
 <section aria-labelledby="orders-h">
-<h2 id="orders-h">Your orders</h2>
-<p id="empty" class="empty">No orders yet. Add one below, or describe it to the assistant.</p>
+<h2 id="orders-h" tabindex="-1">Your orders</h2>
+<div id="empty" class="empty"><h3>No orders yet</h3><p>Add something you bought. The shop's own rules say if it can still go back.</p><a class="button" href="#add-h">Add an order</a></div>
 <ul id="orders" class="orders"></ul>
-<p id="orders-msg" role="status"></p>
-<p class="muted">Check asks the shop's rules with the category, days since delivery and condition. Nothing else is sent.</p>
+<p id="orders-msg" class="unseen" role="status"></p>
+<p id="orders-note" class="muted">Check asks the shop's rules with the category, days since delivery and condition. Nothing else is sent.</p>
 </section>
 <section id="claim" aria-labelledby="claim-h" hidden>
 <div class="verdict">
@@ -56,16 +56,18 @@
 </section>
 <section aria-labelledby="add-h">
 <h2 id="add-h">Add an order</h2>
-<form id="order-form" class="grid">
-<label>Item<input name="item" maxlength="80" required placeholder="Trail jacket"></label>
+<form id="order-form" class="grid" aria-describedby="form-msg">
+<label class="wide">What did you buy?<input name="item" maxlength="80" required placeholder="Trail jacket"></label>
 <label>Shop<select name="shop"></select></label>
 <label>Category<select name="category"></select></label>
-<label>Price<input name="price" type="number" min="0" step="0.01" required value="0"></label>
 <label>Delivered on<input name="deliveredOn" type="date" required></label>
-<label>Condition<select name="condition"><option>unused</option><option>opened</option><option>worn</option><option>defective</option></select></label>
-<button type="submit">Add order</button>
+<label>Price you paid<input name="price" type="number" inputmode="decimal" min="0" step="0.01" required placeholder="89.00"></label>
+<label class="wide">Condition<select name="condition"><option>unused</option><option>opened</option><option>worn</option><option>defective</option></select></label>
+<p id="form-msg" class="wide" role="status"></p>
+<button type="submit" class="wide">Add order</button>
+<p class="or wide"><span>or</span></p>
+<a class="tell wide" href="#assistant">Tell the assistant in your own words</a>
 </form>
-<p id="form-msg" role="status"></p>
 </section>
 <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
   <h2 id="assistant-heading">Ask the Desk</h2>

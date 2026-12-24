@@ -39,6 +39,10 @@ Rebuild the desk's network: `node tools/skills/agentify-website/scripts/build_ne
 
 **A check in code on every request to a shop (2026-12-24):** in the privacy lab a hostile shop talked the real model into sending the shopper's name, email and order number, although its instructions forbid it. After "always allow" no card would have shown it. Now `desk/js/request-guard.js` runs before the runtime's permission step. A request may hold only that shop's category names, the days since delivery of an order from that shop, a condition and a list of plain words, in at most the 140 characters the card shows. Anything else is stopped, sent nowhere and listed on the page. All 40 requests from the returns lab pass it. Tests in `desk/tests/request-guard.test.mjs`.
 
+**Order cards and the shop's words (2026-12-24):** each order card shows the shop's answer in large words with the days used up, and has its own asking and error states. In the chat the page, not the model, quotes what a shop's agent wrote and says whether that agent asked its published rules first. The flow, from the question to the claim, works by keyboard alone.
+
+![Order cards: one can go back, one could not be checked, one cannot go back](docs/orders.png)
+
 What this does not cover: a shop's reply is still shown to the shopper, so a shop can ask them for details directly. The shopper's messages still go to the model provider they chose.
 
 ![The eight checks after a run, each with what happened](docs/spec-checks.png)
