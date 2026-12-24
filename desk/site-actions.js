@@ -6,7 +6,6 @@ class SiteActions {
   static registerActions(actions) {
     actions.register(SiteActions.readOrders());
     actions.register(SiteActions.addOrder());
-    actions.register(SiteActions.setCondition());
     actions.register(SiteActions.markFiled());
     actions.register(SiteActions.saveClaim());
   }
@@ -39,22 +38,6 @@ class SiteActions {
         },
       },
       execute: (a) => App.page.addOrder(a),
-    };
-  }
-
-  static setCondition() {
-    return {
-      name: "set_condition",
-      description: "Change the recorded condition of one order when the visitor says it changed. Use an order id from website_get_orders.",
-      effect: "write",
-      inputSchema: {
-        type: "object", additionalProperties: false, required: ["id", "condition"],
-        properties: {
-          id: { type: "string", description: "Order id from website_get_orders." },
-          condition: { type: "string", enum: Ledger.CONDITIONS, description: "The new condition." },
-        },
-      },
-      execute: (a) => App.page.setCondition(a.id, a.condition),
     };
   }
 

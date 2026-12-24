@@ -51,6 +51,29 @@ export class Claim {
     return { "What you get": refund, "Return postage": postage };
   }
 
+  /** "28 December" for a YYYY-MM-DD date plus some days. */
+  static day(isoDate, plus = 0) {
+    const [y, m, d] = isoDate.split("-").map(Number);
+    return new Date(Date.UTC(y, m - 1, d + plus)).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
+  }
+
+  /** The verdict as the page shows it. Every figure comes from the shop's answer and the ledger, none from a model.
+   * :return: {can, headline, left, span: [delivered, last day] or null, bill: [[label, amount]]}. */
+  static summary(order, verdict) {
+    const { eligible, outcome, days_left: left, fee_percent: fee = 0 } = verdict;
+    const span = eligible && left !== null && left !== undefined ? [Claim.day(order.deliveredOn), Claim.day(order.deliveredOn, order.days_since_delivery + left)] : null;
+    const until = span ? (left === 0 ? ", today only" : ` until ${span[1]}`) : "";
+    const headline = !eligible ? "No, the shop will not take it back" : outcome === "exchange_only" ? `You can exchange it${until}` : `Yes, it can go back${until}`;
+    const bill = [], amount = (n) => n.toFixed(2);
+    if (eligible && outcome !== "exchange_only" && order.price > 0) {
+      const off = Math.round(order.price * fee) / 100;
+      bill.push(["You paid", amount(order.price)]);
+      if (off) bill.push([`Restocking fee, ${fee} percent`, `-${amount(off)}`]);
+      bill.push(["You get back", amount(order.price - off)]);
+    }
+    return { can: eligible, headline, left: span ? (left === 0 ? "Last day" : `${left} day${left === 1 ? "" : "s"} left`) : "", span, bill };
+  }
+
   /** The claim written from the shop's answer alone. */
   static template(order, verdict) {
     const to = { original_payment: " to my original payment method", store_credit: " as store credit" }[verdict.refund_to] || "";

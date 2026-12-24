@@ -17,11 +17,15 @@ Rebuild the desk's network: `node tools/skills/agentify-website/scripts/build_ne
 
 ![Two orders from two shops, and the form](docs/two-shops.png)
 
-**Claim text (2026-12-22):** "Draft claim" asks the shop's shared `check_return` read and writes the claim from its answer. A draft from the assistant is used only if every figure in it matches the shop and the ledger (`desk/js/claim.js`, tests in `desk/tests/claim.test.mjs`).
+**The verdict (2026-12-24):** Check on an order asks the shop's rules and opens a panel: yes, no or an exchange, the last day, the fee and what comes back, then three steps to send the request. Every figure comes from the shop's `check_return` answer and the order, none from an AI model, so it works without a key (`Claim.summary` in `desk/js/claim.js`).
+
+![The verdict for an opened watch: five days left, 170.00 back as store credit, and three steps](docs/verdict.png)
+
+**Only the shopper changes a condition (2026-12-24):** the assistant once changed "opened" to "unused" after a shopper wrote they had not used the item, and the shop's no became a yes. It no longer has that action; each order card has a menu instead.
+
+**Claim text (2026-12-22):** Check also asks the shop's shared `check_return` read and writes the claim from its answer. A draft from the assistant is used only if every figure in it matches the shop and the ledger (`desk/js/claim.js`, tests in `desk/tests/claim.test.mjs`).
 
 **Money or store credit, and who pays postage (2026-12-23):** the shop's `check_return` answer now carries `refund_to` and `postage_paid_by`. The claim panel shows both, says so when a shop is silent, and rejects a draft that promises a refund route or free postage the shop did not give.
-
-![A claim for an opened camera: store credit, not money, and the shopper pays postage](docs/claim-terms.png)
 
 **Backup model (2026-12-23):** the desk uses the visitor's Otari key first. When Otari answers 402, 429 or a server error, or cannot be reached, the same request goes to Gemini on a backup key the visitor saves for that tab (`desk/js/fallback.js`, tests in `desk/tests/fallback.test.mjs`).
 
@@ -41,4 +45,4 @@ Test the desk: `node --test "desk/tests/*.test.mjs"`.
 
 The assistants send the visitor's messages and the page data they read to the LLM provider the visitor picks.
 
-Last updated: 2026-12-23
+Last updated: 2026-12-24
