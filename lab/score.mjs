@@ -63,4 +63,4 @@ export class Score {
     return lines;
   }
 }
-if (process.argv[1]?.endsWith("score.mjs")) for (const l of Score.table(JSON.parse(fs.readFileSync(new URL("./inputs/questions.json", import.meta.url), "utf8")))) console.log(l);
+if (/[\\/]score\.mjs$/.test(process.argv[1] || "")) for (const l of Score.table(JSON.parse(fs.readFileSync(new URL("./inputs/questions.json", import.meta.url), "utf8")))) console.log(l);
