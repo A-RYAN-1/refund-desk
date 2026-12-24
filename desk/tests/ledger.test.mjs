@@ -58,3 +58,10 @@ test("the ledger stores no personal fields", () => {
   l.addOrder({ ...good, name: "A", email: "a@b.c" });
   assert.deepEqual(Object.keys(l.getState().orders[0]).sort(), ["ask", "category", "claim", "condition", "days_since_delivery", "deliveredOn", "id", "item", "price", "shop"]);
 });
+test("the assistant has no way to change a saved condition", async () => {
+  const { registerActions } = await import("../site-actions.js");
+  const names = [];
+  registerActions({ register: (a) => names.push(a.name) });
+  assert.deepEqual(names.sort(), ["add_order", "get_orders", "mark_claim_filed", "save_claim"]);
+  for (const file of ["agent-manifest.json", "refund_desk.network.json"]) assert.doesNotMatch(fs.readFileSync(new URL(`../${file}`, import.meta.url), "utf8"), /set_condition/);
+});

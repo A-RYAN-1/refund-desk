@@ -31,7 +31,7 @@ class Page {
       return { ok: false, reason: "The shopper has not agreed to contact this shop yet. Ask the shop's assistant first, then save the claim." };
     }
     const args = shopArgs(order);
-    const entry = this.evidence.direct(host, draft === undefined ? "You pressed Draft claim" : "Claim check, after you allowed this shop on a card", args);
+    const entry = this.evidence.direct(host, draft === undefined ? "You pressed Check" : "Claim check, after you allowed this shop on a card", args);
     let verdict;
     try {
       verdict = await askShop(page, args);
@@ -65,7 +65,18 @@ export class App {
   static showClaim(order, verdict, claim) {
     const section = document.querySelector("#claim");
     section.hidden = false;
-    document.querySelector("#claim-verdict").textContent = `${order.item}: ${verdict.reason}`;
+    const s = Claim.summary(order, verdict), shop = Ledger.SHOPS[order.shop];
+    section.className = s.can ? "claim can" : "claim cannot";
+    document.querySelector("#claim-item").textContent = `${order.item}, ${shop.name}`;
+    document.querySelector("#claim-h").textContent = s.headline;
+    document.querySelector("#claim-verdict").textContent = s.can ? verdict.reason : `${verdict.reason} You can still ask the shop to review it.`;
+    document.querySelector("#claim-span").replaceChildren(...(s.span ? [App.spanBar(order, verdict, s)] : []));
+    document.querySelector("#claim-bill").replaceChildren(...s.bill.map(([label, value]) =>
+      App.el("div", {}, App.el("dt", {}, label), App.el("dd", {}, value))));
+    document.querySelector("#claim-page").href = shop.page;
+    const sent = document.querySelector("#claim-sent");
+    sent.disabled = order.claim === "filed";
+    sent.onclick = () => App.recordSent(order, verdict);
     document.querySelector("#claim-terms").replaceChildren(...Object.entries(Claim.terms(verdict)).map(([label, value]) =>
       App.el("div", {}, App.el("dt", {}, label), App.el("dd", {}, value))));
     document.querySelector("#claim-source").textContent = claim.rejected
@@ -73,7 +84,21 @@ export class App {
       : claim.source === "assistant" ? "Every figure here matches the shop's answer and your order." : "Written from the shop's answer.";
     document.querySelector("#claim-text").value = claim.text;
     document.querySelector("#claim-msg").textContent = "";
-    section.scrollIntoView({ block: "nearest" });
+    section.scrollIntoView({ block: "start" });
+  }
+
+  /** Delivery day to last return day, filled up to today. */
+  static spanBar(order, verdict, { span, left }) {
+    const whole = order.days_since_delivery + verdict.days_left;
+    const bar = App.el("progress", { max: whole || 1, value: whole ? order.days_since_delivery : 1, "aria-label": `${left}. Delivered ${span[0]}, last day ${span[1]}` });
+    return App.el("div", {}, App.el("strong", {}, left), bar, App.el("div", { class: "span-ends muted" }, App.el("span", {}, `Delivered ${span[0]}`), App.el("span", {}, `Last day ${span[1]}`)));
+  }
+
+  static recordSent(order, verdict) {
+    if (!confirm(`Record the request for ${order.item} as sent today? This cannot be undone here.`)) return;
+    const r = App.page.markFiled(order.id, App.page.getState().version, verdict.reason);
+    document.querySelector("#claim-msg").textContent = r.ok ? "Recorded as sent today." : r.reason;
+    document.querySelector("#claim-sent").disabled = r.ok;
   }
 
   static initClaim() {
@@ -86,6 +111,15 @@ export class App {
     document.querySelector("#claim-mail").addEventListener("click", () => {
       location.href = `mailto:?subject=${encodeURIComponent("Return request")}&body=${encodeURIComponent(text.value)}`;
     });
+  }
+
+  /** Only the shopper changes a condition: it decides the shop's answer. */
+  static conditionMenu(order) {
+    const select = App.el("select", { class: "chip", "aria-label": `Condition of ${order.item}`, onchange: () => {
+      App.page.setCondition(order.id, select.value);
+      document.querySelector(`[data-id="${order.id}"] select`).focus();
+    } }, ...Ledger.CONDITIONS.map((c) => new Option(c, c, c === order.condition, c === order.condition)));
+    return select;
   }
 
   /** Render the order cards from the ledger. */
@@ -103,10 +137,10 @@ export class App {
           App.el("span", { class: "muted" }, `${Ledger.SHOPS[o.shop].name} · ${Ledger.SHOPS[o.shop].categories[o.category]} · ${o.price.toFixed(2)}`)),
         App.el("div", { class: "order-meta" },
           App.el("span", { class: "chip" }, `${left} day${left === 1 ? "" : "s"} since delivery`),
-          App.el("span", { class: "chip chip-" + o.condition }, o.condition),
+          App.conditionMenu(o),
           o.claim === "filed" ? App.el("span", { class: "chip chip-filed" }, `claim filed ${o.filedOn}`) : ""),
         App.el("div", { class: "order-actions" },
-          App.el("button", { class: "link", type: "button", "aria-label": `Draft claim for ${o.item}`, onclick: (e) => App.draft(e.currentTarget, o.id) }, "Draft claim"),
+          App.el("button", { class: "link", type: "button", "aria-label": `Check ${o.item}`, onclick: (e) => App.draft(e.currentTarget, o.id) }, "Check"),
           App.el("button", { class: "link", type: "button", "aria-label": `Remove ${o.item}`, onclick: () => App.page.removeOrder(o.id) }, "Remove")));
       list.append(card);
     }
@@ -119,7 +153,8 @@ export class App {
     msg.textContent = "Asking the shop's rules...";
     const r = await App.page.saveClaim(id);
     button.disabled = false;
-    msg.textContent = r.ok ? "Claim drafted." : r.reason;
+    msg.textContent = r.ok ? "" : r.reason;
+    if (r.ok) document.querySelector("#claim-h").focus();
     msg.className = r.ok ? "ok" : "err";
   }
 

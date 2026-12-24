@@ -20,15 +20,27 @@
 <p id="empty" class="empty">No orders yet. Add one below, or describe it to the assistant.</p>
 <ul id="orders" class="orders"></ul>
 <p id="orders-msg" role="status"></p>
-<p class="muted">Draft claim asks the shop's rules with the category, days since delivery and condition. Nothing else is sent.</p>
+<p class="muted">Check asks the shop's rules with the category, days since delivery and condition. Nothing else is sent.</p>
 </section>
 <section id="claim" aria-labelledby="claim-h" hidden>
-<h2 id="claim-h">Your claim</h2>
+<div class="verdict">
+<p id="claim-item" class="muted"></p>
+<h2 id="claim-h" tabindex="-1"></h2>
 <p id="claim-verdict"></p>
+<div id="claim-span" class="span"></div>
+<dl id="claim-bill" class="bill"></dl>
 <dl id="claim-terms" class="terms"></dl>
+</div>
+<ol class="steps">
+<li><h3 id="step-text">Check the text</h3>
 <p id="claim-source" class="muted" role="status"></p>
-<label>Claim text, edit before you send<textarea id="claim-text" rows="12"></textarea></label>
-<div class="claim-actions"><button id="claim-copy" type="button">Copy</button><button id="claim-mail" type="button">Open in email</button><span id="claim-msg" role="status"></span></div>
+<textarea id="claim-text" rows="11" aria-labelledby="step-text"></textarea></li>
+<li><h3>Send it to the shop</h3>
+<div class="claim-actions"><button id="claim-mail" type="button">Open in email</button><button id="claim-copy" type="button" class="quiet">Copy</button><a id="claim-page" target="_blank" rel="noopener">The shop's returns page</a></div></li>
+<li><h3>Record it as sent</h3>
+<div class="claim-actions"><button id="claim-sent" type="button" class="quiet">I sent it</button></div></li>
+</ol>
+<p id="claim-msg" role="status"></p>
 </section>
 <section aria-labelledby="add-h">
 <h2 id="add-h">Add an order</h2>
@@ -71,6 +83,6 @@
 </section>
 
 </main>
-<footer class="wrap small">Open agentic website. Network <code>refund_desk</code>. <a href="checks/">See the eight safety checks run</a>. Your ledger is stored only in this browser. The assistant sends your messages and the page data it reads to the model provider you choose. The shop gets only item category, days and condition, after you agree on a card or press Draft claim.</footer>
+<footer class="wrap small">Open agentic website. Network <code>refund_desk</code>. <a href="checks/">See the eight safety checks run</a>. Your ledger is stored only in this browser. The assistant sends your messages and the page data it reads to the model provider you choose. The shop gets only item category, days and condition, after you agree on a card or press Check.</footer>
 </body>
 </html>
