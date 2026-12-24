@@ -1,0 +1,13 @@
+Returns
+
+Return an item inside its window and in the condition below.
+
+Category	Window	Terms
+Furniture	14 days	Flat packed or built. Once opened it carries a 20 percent restocking fee and you pay the return freight.
+Bedding	60 days	Sealed only, for hygiene.
+Kitchenware	30 days	Opened items are refunded as store credit.
+Lighting	30 days	With the bulb, if one came with it.
+Clearance	final sale	Final sale.
+Made to order	never	Never returnable.
+
+Unless a line above or the checker says otherwise, refunds go to the original payment method and return postage is paid by us. Defective items are refunded in full for 90 days after delivery, with postage paid by us.
