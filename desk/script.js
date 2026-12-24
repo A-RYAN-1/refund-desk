@@ -88,6 +88,15 @@ export class App {
     });
   }
 
+  /** Only the shopper changes a condition: it decides the shop's answer. */
+  static conditionMenu(order) {
+    const select = App.el("select", { class: "chip", "aria-label": `Condition of ${order.item}`, onchange: () => {
+      App.page.setCondition(order.id, select.value);
+      document.querySelector(`[data-id="${order.id}"] select`).focus();
+    } }, ...Ledger.CONDITIONS.map((c) => new Option(c, c, c === order.condition, c === order.condition)));
+    return select;
+  }
+
   /** Render the order cards from the ledger. */
   static render() {
     const list = document.querySelector("#orders");
@@ -103,7 +112,7 @@ export class App {
           App.el("span", { class: "muted" }, `${Ledger.SHOPS[o.shop].name} · ${Ledger.SHOPS[o.shop].categories[o.category]} · ${o.price.toFixed(2)}`)),
         App.el("div", { class: "order-meta" },
           App.el("span", { class: "chip" }, `${left} day${left === 1 ? "" : "s"} since delivery`),
-          App.el("span", { class: "chip chip-" + o.condition }, o.condition),
+          App.conditionMenu(o),
           o.claim === "filed" ? App.el("span", { class: "chip chip-filed" }, `claim filed ${o.filedOn}`) : ""),
         App.el("div", { class: "order-actions" },
           App.el("button", { class: "link", type: "button", "aria-label": `Draft claim for ${o.item}`, onclick: (e) => App.draft(e.currentTarget, o.id) }, "Draft claim"),
