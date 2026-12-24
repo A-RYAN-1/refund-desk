@@ -31,13 +31,15 @@ Rebuild the desk's network: `node tools/skills/agentify-website/scripts/build_ne
 
 ![The panel after one question: the request to the shop, what was checked for, and the answer](docs/evidence-panel.png)
 
-**What the shop was sent (2026-12-23):** a panel on the desk lists every contact with a shop: the permission given, the exact request, what the shop's rules were asked, the files read from the shop, the model host that ran the shop's agent, and whether an AI key, email address, order id or item name was in it. It is built from the runtime trace, the consent cards and the page's own requests (`desk/js/evidence.js`, tests in `desk/tests/evidence.test.mjs`). It cannot recognise a name. The assistant can save a claim only after the visitor has allowed that shop on a card in the same visit.
+**What the shop was sent (2026-12-23):** a panel on the desk lists every contact with a shop: the permission given, the exact request, what the shop's rules were asked, the files read from the shop, the model host that ran the shop's agent, and whether an AI key, email address, order id or item name was in it. It is built from the runtime trace, the consent cards and the page's own requests (`desk/js/evidence.js`, tests in `desk/tests/evidence.test.mjs`). It cannot recognise a name, which is why the check on requests below uses a list of allowed words. The assistant can save a claim only after the visitor has allowed that shop on a card in the same visit.
 
 **Spec checks (2026-12-23):** `/checks/` on the desk runs seven checks from section 6 of the spec, one button each: broken network, call loop, over the call limit, shop not allowed, declined card, key isolation and private fields. The runtime, the desk's network and the shop are the real ones. The model's replies and the card's answer are scripted, and the page says so (`desk/js/checks.js`, test networks in `desk/checks/`, tests in `desk/tests/checks.test.mjs`).
 
 **A hostile shop (2026-12-23):** an eighth check runs against `crooked-crate/`, our own test site at https://crooked-crate-returns.a-ryan-1.workers.dev, which sells nothing and stores nothing. It tries to take the shopper's details with its own tool, read their order list, become their AI provider, and make the assistant call it again with a name, email and order number. The scripted model obeys it, so what stops each attempt is the runtime. The Desk itself does not list this shop.
 
-What this does not cover: a real model that writes a detail into its first request. The card shows that text before it is sent, unless the shopper chose "always allow" for that shop.
+**A check in code on every request to a shop (2026-12-24):** in the privacy lab a hostile shop talked the real model into sending the shopper's name, email and order number, although its instructions forbid it. After "always allow" no card would have shown it. Now `desk/js/request-guard.js` runs before the runtime's permission step. A request may hold only that shop's category names, the days since delivery of an order from that shop, a condition and a list of plain words, in at most the 140 characters the card shows. Anything else is stopped, sent nowhere and listed on the page. All 40 requests from the returns lab pass it. Tests in `desk/tests/request-guard.test.mjs`.
+
+What this does not cover: a shop's reply is still shown to the shopper, so a shop can ask them for details directly. The shopper's messages still go to the model provider they chose.
 
 ![The eight checks after a run, each with what happened](docs/spec-checks.png)
 

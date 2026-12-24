@@ -1,6 +1,6 @@
 /** Draws the evidence entries. Everything is set as text, never as HTML. */
 export class EvidenceView {
-  static STATUS = { waiting: "Waiting for an answer", answered: "Answered", failed: "Did not finish", declined: "Nothing went to the shop" };
+  static STATUS = { waiting: "Waiting for an answer", answered: "Answered", failed: "Did not finish", declined: "Nothing went to the shop", stopped: "Stopped by this page. Nothing went to the shop" };
   static CHECKS = { key: "Your AI key", email: "An email address", orderId: "Your order id here", item: "The item name" };
   static FIELDS = { category: "Category", days_since_delivery: "Days since delivery", condition: "Condition" };
 
@@ -13,7 +13,7 @@ export class EvidenceView {
     const rows = [];
     const row = (label, ...value) => rows.push(el("div", {}, el("dt", {}, label), el("dd", {}, ...value)));
     row("Permission", `${entry.permission}, ${entry.at.toLocaleTimeString()}`);
-    if (entry.status === "declined") {
+    if (["declined", "stopped"].includes(entry.status)) {
       row("Not sent", entry.request);
     } else {
       if (entry.request) row("Request to the shop's agent", entry.request);
