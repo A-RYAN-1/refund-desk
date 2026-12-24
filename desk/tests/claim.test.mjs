@@ -46,3 +46,10 @@ test("the rebuilt text passes its own check for every answer of both shops", () 
     assert.equal(Claim.problem(Claim.template(o, v), o, v), "", `${shop} ${v.category} ${condition} ${days}`);
   }
 });
+test("the verdict states the last day and the money from the shop's answer", () => {
+  assert.deepEqual(Claim.summary(order, verdict), { can: true, headline: "Yes, it can go back until 27 December", left: "5 days left", span: ["12 December", "27 December"], bill: [["You paid", "200.00"], ["Restocking fee, 15 percent", "-30.00"], ["You get back", "170.00"]] });
+  const whole = Claim.summary(order, { eligible: true, outcome: "full_refund", days_left: 0 });
+  assert.deepEqual([whole.headline, whole.left, whole.bill.length], ["Yes, it can go back, today only", "Last day", 2]);
+  assert.deepEqual(Claim.summary(order, { eligible: true, outcome: "exchange_only", days_left: 1 }).bill, []);
+  assert.deepEqual(Claim.summary(order, { eligible: false, outcome: "none", days_left: 12 }), { can: false, headline: "No, the shop will not take it back", left: "", span: null, bill: [] });
+});
