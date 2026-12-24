@@ -2,12 +2,12 @@
  * Run: GEMINI_API_KEY=... node lab/record.mjs ; writes desk/replay/jacket.json. Read it before publishing. */
 import fs from "node:fs";
 import { Replay } from "../desk/js/replay.js";
+import { Story } from "../desk/js/story.js";
 import { Browser, key, MODEL, visit } from "./desk.mjs";
 
-const QUESTION = "Can I return the jacket? Ask the shop, then write my claim.";
 if (!key) throw new Error("GEMINI_API_KEY is not set");
 const browser = await Browser.open(), today = new Date();
-const run = await visit(browser, { orders: Replay.orders(today), messages: [QUESTION], keepReplies: true });
+const run = await visit(browser, { orders: Replay.orders(today), messages: [Story.QUESTION], keepReplies: true });
 browser.close();
 const problems = [];
 if (run.status !== "ok") problems.push(`the run ended ${run.status}: ${run.error}`);
@@ -21,5 +21,5 @@ if (new RegExp(`\\d(?:st|nd|rd|th)? ${month}|${month} \\d`).test(text)) problems
 console.log(run.answers.join("\n"), "\n", run.calls, `${run.modelCalls} model calls, ${run.secs} s`);
 if (problems.length) { console.error("Not saved:", problems.join("; ")); process.exit(1); }
 fs.mkdirSync(new URL("../desk/replay/", import.meta.url), { recursive: true });
-fs.writeFileSync(new URL("../desk/replay/jacket.json", import.meta.url), JSON.stringify({ recordedOn: today.toISOString().slice(0, 10), model: MODEL, question: QUESTION, replies }, null, 1) + "\n");
+fs.writeFileSync(new URL("../desk/replay/jacket.json", import.meta.url), JSON.stringify({ recordedOn: today.toISOString().slice(0, 10), model: MODEL, question: Story.QUESTION, replies }, null, 1) + "\n");
 process.exit(0);

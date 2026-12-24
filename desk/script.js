@@ -3,6 +3,7 @@ import { Evidence } from "./js/evidence.js";
 import { EvidenceView } from "./js/evidence-view.js";
 import { Ledger } from "./js/ledger.js";
 import { Replay } from "./js/replay.js";
+import { Story } from "./js/story.js";
 import { askShop, shopArgs } from "./js/shop.js";
 
 /** The page object: the buttons, the form and the assistant all call these methods. */
@@ -211,7 +212,10 @@ export class App {
       if (r.ok) for (const name of ["item", "price"]) field(name).value = "";
       else { field(r.field)?.setAttribute("aria-invalid", "true"); field(r.field)?.focus(); }
     });
-    App.page.evidence.onChange = () => EvidenceView.render(App.page.evidence.entries, App.el);
+    App.page.evidence.onChange = () => {
+      EvidenceView.render(App.page.evidence.entries, App.el);
+      if (App.demo) Story.render(App.page.evidence.entries, App.el);
+    };
     if (App.demo) for (const o of Replay.orders()) App.page.addOrder(o);
     App.page.onChange(App.render);
     App.render();
