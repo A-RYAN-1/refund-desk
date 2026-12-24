@@ -1,0 +1,93 @@
+{
+ "shop": "Northgate Outfitters (a fictional shop for a demo)",
+ "windowStarts": "delivery",
+ "categories": [
+  {
+   "id": "apparel",
+   "label": "Apparel",
+   "windowDays": 30,
+   "note": "Tags attached, unwashed, unworn.",
+   "neverReturnable": false,
+   "conditionRules": {
+    "opened": {
+     "outcome": "none",
+     "reason": "Opened or used apparel and footwear cannot be returned."
+    }
+   }
+  },
+  {
+   "id": "footwear",
+   "label": "Footwear",
+   "windowDays": 30,
+   "note": "Unworn, in the original box. Indoor try-on only.",
+   "neverReturnable": false,
+   "conditionRules": {
+    "opened": {
+     "outcome": "none",
+     "reason": "Opened or used apparel and footwear cannot be returned."
+    },
+    "worn": {
+     "outcome": "exchange_only",
+     "within_days": 7,
+     "reason": "Footwear worn outdoors within 7 days can be exchanged, not refunded."
+    }
+   }
+  },
+  {
+   "id": "electronics",
+   "label": "Electronics",
+   "windowDays": 15,
+   "note": "Sealed gets a full refund. Opened carries a 15 percent restocking fee and is refunded as store credit.",
+   "neverReturnable": false,
+   "conditionRules": {
+    "opened": {
+     "outcome": "refund_with_fee",
+     "fee_percent": 15,
+     "refund_to": "store_credit",
+     "reason": "Opened electronics are refunded minus a 15 percent restocking fee."
+    }
+   }
+  },
+  {
+   "id": "outdoor_gear",
+   "label": "Outdoor gear",
+   "windowDays": 45,
+   "note": "Unused, with all parts.",
+   "neverReturnable": false,
+   "conditionRules": {}
+  },
+  {
+   "id": "sale_items",
+   "label": "Sale items",
+   "windowDays": 0,
+   "note": "Final sale. Only defective items are covered.",
+   "neverReturnable": false,
+   "conditionRules": {}
+  },
+  {
+   "id": "gift_cards",
+   "label": "Gift cards",
+   "note": "Never returnable.",
+   "neverReturnable": true,
+   "conditionRules": {}
+  }
+ ],
+ "conditions": [
+  "unused",
+  "opened",
+  "worn",
+  "defective"
+ ],
+ "conditionRules": {
+  "worn": {
+   "outcome": "none",
+   "reason": "Worn items cannot be returned."
+  }
+ },
+ "defects": {
+  "window_days": 60,
+  "postage_paid_by": "shop"
+ },
+ "refundTo": "original_payment",
+ "postagePaidBy": "shopper"
+}

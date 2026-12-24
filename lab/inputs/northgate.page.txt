@@ -1,0 +1,13 @@
+Returns
+
+Return an item inside its window and in the condition below.
+
+Category	Window	Terms
+Apparel	30 days	Tags attached, unwashed, unworn.
+Footwear	30 days	Unworn, in the original box. Indoor try-on only.
+Electronics	15 days	Sealed gets a full refund. Opened carries a 15 percent restocking fee and is refunded as store credit.
+Outdoor gear	45 days	Unused, with all parts.
+Sale items	final sale	Final sale. Only defective items are covered.
+Gift cards	never	Never returnable.
+
+Unless a line above or the checker says otherwise, refunds go to the original payment method and return postage is paid by you. Defective items are refunded in full for 60 days after delivery, with postage paid by us.
