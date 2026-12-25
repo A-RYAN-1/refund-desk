@@ -34,6 +34,11 @@ test("a declined card is logged and does not allow the shop", () => {
   e.consent({ peerOrigin: HOST, requestText: text }, "allow");
   assert.equal(e.allowed(HOST), true);
 });
+test("a request this page stopped is listed, and does not allow the shop", () => {
+  const e = make();
+  e.stopped({ peerOrigin: HOST, requestText: "Asha Rao" }, "why");
+  assert.deepEqual([e.entries[0].status, e.allowed(HOST), e.pending(HOST)], ["stopped", false, undefined]);
+});
 test("a later call under always allow gets its own entry", () => {
   const e = make();
   e.consent({ peerOrigin: HOST, requestText: text }, "always");

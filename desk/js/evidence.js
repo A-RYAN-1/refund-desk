@@ -46,6 +46,11 @@ export class Evidence {
     });
   }
 
+  /** This page stopped a request before the card. */
+  stopped(info, why) {
+    return this.add({ host: info.peerOrigin, request: info.requestText || "", permission: `This page stopped it: ${why}`, status: "stopped" });
+  }
+
   /** Whether the visitor has allowed this shop on a card in this visit. */
   allowed(host) {
     return this.entries.some((e) => e.card && e.host === host && e.status !== "declined");

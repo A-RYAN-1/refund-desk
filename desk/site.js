@@ -8,6 +8,7 @@
 import { App } from "./script.js";
 import { Fallback } from "./js/fallback.js";
 import { Ledger } from "./js/ledger.js";
+import { RequestGuard } from "./js/request-guard.js";
 
 /**
  * Boots the browser runtime in the page's assistant section.
@@ -57,6 +58,7 @@ export class AssistantMount {
       booted.engine.onActionConfirm = AssistantMount.review;
       AssistantMount.defaultConsent = booted.engine.onConsent;
       booted.engine.onConsent = AssistantMount.consent;
+      RequestGuard.attach(booted.engine, () => App.page.getState().orders, (info, why) => App.page.evidence.stopped(info, why));
       const needsKey = AssistantMount.needsKey(booted.engine);
       status.textContent = needsKey
         ? "Assistant needs your AI provider key. Add it in AI model settings below."
