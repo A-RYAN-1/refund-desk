@@ -85,4 +85,8 @@ Test the desk: `node --test "desk/tests/*.test.mjs"`.
 
 The assistants send the visitor's messages and the page data they read to the LLM provider the visitor picks.
 
-Last updated: 2026-12-24
+## License
+
+[Apache-2.0](LICENSE). The official browser runtime and tools copied into this repo are also Apache-2.0 and belong to their authors. The font is under the [SIL Open Font License](desk/fonts/OFL.txt) where the page ships it.
+
+Last updated: 2026-12-25
