@@ -1,6 +1,7 @@
 @font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 /* A dark desk, kraft boxes and paper labels. Everything on paper carries its own dark ink. */
 :root { color-scheme: dark; --page: #12100e; --card: #1c1916; --line: #38322b; --edge: #857868; --ink: #f6eee2; --soft: #b8ab9b; --act: #f2a14a; --on-act: #1c1206; --yes: #63d9a5; --no: #ff9486; --kraft: #d6a36a; --paper: #fbf5ea; --paper-ink: #241a10; --paper-soft: #66523d; --display: "Bricolage Grotesque", system-ui, sans-serif; }
+a { color: var(--yes); }
 *{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--page)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}.top{border-bottom:1px solid var(--line);padding:8px 0}.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .tag{font-size:13px;opacity:.9}h1{font-size:32px;margin:24px 0 4px}h2{margin:28px 0 8px;font-size:20px}.lead{color:var(--soft);margin-top:0;max-width:65ch}
@@ -224,3 +225,6 @@ input, select, textarea { background: var(--card); color: var(--ink); }
 ::placeholder { color: var(--soft); opacity: 1; }
 #agent-app ::placeholder { color: var(--paper-soft); }
 .box p { text-wrap: pretty; }
+#agent-app a { color: var(--yes); }
+main > h1 { margin-top: 56px; }
+#agent-app:not(.ns-composed-app) { background: none; padding: 0; }
