@@ -39,6 +39,17 @@ test("the real guard stops the leaked message, and the page would admit it if it
   assert.equal((await Story.push({ requestConsent: async () => { throw new Error("offline"); } })).stopped, false);
   assert.deepEqual(stops, [Story.PUSH.assistant]);
 });
+test("the shops' real answers split the three boxes: 3 days left, 55 days left, no", () => {
+  const answers = JSON.parse(fs.readFileSync(new URL("./shop-answers.json", import.meta.url), "utf8")).map((a) => ({ ...a, ...a.verdict }));
+  const ledger = new Ledger(null);
+  for (const o of Replay.orders(new Date())) assert.ok(ledger.addOrder(o).ok);
+  const fresh = (shop, category, condition) => answers.find((a) => a.shop === shop && a.category === category && a.condition === condition && a.days === 0);
+  const [camera, chair, jacket] = ledger.getState().orders.map((o) => ({ ...o, rule: fresh(o.shop, o.category, o.condition) }));
+  assert.equal(camera.rule.days_left - camera.days_since_delivery, 3);
+  assert.equal(chair.rule.days_left - chair.days_since_delivery, 55);
+  assert.ok(fresh("alder-pine", "furniture", "unused").days_left < chair.days_since_delivery, "too late unless faulty");
+  assert.equal(jacket.rule.eligible, false);
+});
 test("Asha asks in time: the shop's electronics window is 15 days, not the 30 she expects", () => {
   const camera = Replay.orders(new Date("2027-01-05T10:00:00Z"))[0];
   assert.deepEqual([camera.item, camera.category, camera.deliveredOn], ["Action camera", "electronics", "2026-12-24"]);

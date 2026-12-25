@@ -13,8 +13,8 @@ export class Replay {
   static orders(today) {
     return [
       { item: "Action camera", shop: "northgate", category: "electronics", price: 240, deliveredOn: Replay.dayAgo(12, today), condition: "unused" },
-      { item: "Reading armchair", shop: "alder-pine", category: "furniture", price: 300, deliveredOn: Replay.dayAgo(10, today), condition: "opened" },
-      { item: "Trail jacket", shop: "northgate", category: "apparel", price: 89, deliveredOn: Replay.dayAgo(26, today), condition: "unused" },
+      { item: "Reading armchair", shop: "alder-pine", category: "furniture", price: 300, deliveredOn: Replay.dayAgo(35, today), condition: "defective" },
+      { item: "Sale jacket", shop: "northgate", category: "sale_items", price: 89, deliveredOn: Replay.dayAgo(20, today), condition: "unused" },
     ];
   }
 

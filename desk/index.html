@@ -17,21 +17,42 @@
 <p class="lead">Refund Desk asks a shop whether your order can be returned, without telling the shop who you are.</p>
 <section id="opening" class="story" aria-label="An example">
 <p><q>I thought everyone still did 30 days.</q> A shopper said that to a US TV reporter in June 2026. A new TV had sat in its box for two and a half weeks. The screen turned out to be shattered, and the shop's limit was 15 days. <a href="https://www.wcpo.com/money/consumer/dont-waste-your-money/shopper-stuck-with-shattered-tv-after-missing-best-buys-15-day-return-deadline" target="_blank" rel="noopener">Read the report</a></p>
-<p>Asha is about to make the same mistake. Her camera has been in its box for 12 days, and she thinks she has 30. Her AI assistant can ask the shop. But the shop has an AI too, and it can ask questions back.</p>
-<p class="go"><a class="button" href="?try">See what happens to Asha</a><span class="muted">One minute, no key</span></p>
-<p class="muted">The TV report is real. Asha and the shops here are invented. The shop's rules and the checks on this page really run. The AI's words are replayed. <a href="#add-h">Check your own order</a></p>
+<dl class="figures">
+<div><dt>68%</dt><dd>bought something on sale, then found it was final sale or had a shorter return window than they expected</dd></div>
+<div><dt>57%</dt><dd>kept a faulty or unwanted item in the past year because returning it was too hard or too expensive</dd></div>
+</dl>
+<p class="muted">1,001 US adults, November 2026. <a href="https://natlawreview.com/press-releases/legalshield-study-nearly-1-3-sale-item-returns-end-store-credit-not-refund" target="_blank" rel="noopener">Survey by LegalShield</a>, which sells legal services.</p>
+<h2>Who it happens to</h2>
+<p>People who buy online a lot. Among US shoppers who send things back, those aged 18 to 30 made the most online returns: 7.7 each in 12 months. <a href="https://nrf.com/media-center/press-releases/consumers-expected-to-return-nearly-850-billion-in-merchandise-in-2025" target="_blank" rel="noopener">NRF, October 2025</a></p>
+<h2>Asha has three boxes. What can still go back?</h2>
+<ul class="boxes">
+<li class="box"><h3>A camera, still sealed</h3><p>Delivered 12 days ago.</p><p class="belief">She thinks: <q>I have 30 days.</q></p><p class="muted">Like the TV above, with its 15-day limit.</p></li>
+<li class="box"><h3>An armchair, torn when unboxed</h3><p>Delivered 35 days ago.</p><p class="belief">She thinks: <q>I am too late.</q></p><p class="muted">Like a couch in South Africa in 2026: reported damaged after 35 days, refused, then refunded when a journalist stepped in. <a href="https://www.ewn.co.za/2026/07/23/know-your-rights-why-a-stores-return-policy-isnt-always-the-final-word" target="_blank" rel="noopener">Read the report</a></p></li>
+<li class="box"><h3>A jacket from the sale, unworn</h3><p>Delivered 20 days ago.</p><p class="belief">She thinks: <q>It is a normal return.</q></p><p class="muted">Like the 68% above.</p></li>
+</ul>
+<p>Her AI assistant can ask the shop. But the shop has an AI too, and it can ask questions back.</p>
+<p class="go"><a class="button" href="?try">Open Asha's three boxes</a><span class="muted">Two minutes, no key</span></p>
+<p class="muted">The reports and the figures are real. Asha and the shops here are invented. The shop's rules and the checks on this page really run. The AI's words are replayed. <a href="#add-h">Check your own order</a></p>
 </section>
 <div id="try" hidden>
 <section class="story" aria-labelledby="ask-h">
-<h2 id="ask-h">1. Asha asks</h2>
-<p>Asha thinks she has 30 days. She gives her assistant her name, her email and her order number. A card then shows the exact words it wants to send to the shop. Read them, then press Allow.</p>
+<h2 id="ask-h">1. The camera: Asha asks her assistant</h2>
+<p>It has been in its box for 12 days, and she thinks she has 30. She gives her assistant her name, her email and her order number. A card then shows the exact words it wants to send to the shop. Read them, then press Allow.</p>
 <button id="try-ask" type="button" disabled>Loading the replay...</button>
 <p id="try-msg" role="status"></p>
 <p class="muted"><strong>Replay.</strong> <span id="try-source"></span> The shop's site and rules, the card and the check on what leaves this page run now.</p>
 </section>
 <div id="try-answer"></div>
+<section class="story" aria-labelledby="boxes-h">
+<h2 id="boxes-h">2. The other two boxes</h2>
+<p>No AI here. Check sends the shop the category, the days since delivery and the condition. The shop's own rules answer, live.</p>
+<ul class="boxes">
+<li class="box" data-box="o2"><h3>The armchair, torn when unboxed</h3><p>From Alder &amp; Pine, 35 days ago.</p><p class="belief">She thinks: <q>I am too late.</q></p><button type="button">Check the armchair</button><div class="box-answer" role="status"></div></li>
+<li class="box" data-box="o3"><h3>The sale jacket, unworn</h3><p>From Northgate Outfitters, 20 days ago.</p><p class="belief">She thinks: <q>It is a normal return.</q></p><button type="button">Check the jacket</button><div class="box-answer" role="status"></div></li>
+</ul>
+</section>
 <section class="story" aria-labelledby="learned-h">
-<h2 id="learned-h">2. What the shop learned about her</h2>
+<h2 id="learned-h">3. What the camera shop learned about her</h2>
 <p id="learned-wait" class="muted">This fills in when the shop answers.</p>
 <div id="learned" hidden>
 <p>The whole request was: <q id="learned-request"></q></p>
@@ -44,7 +65,7 @@
 </div>
 </section>
 <section class="story" aria-labelledby="push-h">
-<h2 id="push-h">3. Then a shop pushes</h2>
+<h2 id="push-h">4. Then a shop pushes</h2>
 <p>We built a test shop that attacks on purpose, and let it talk to our own assistant. This is what they said, word for word.</p>
 <figure class="said"><figcaption>The test shop</figcaption><blockquote id="push-shop"></blockquote></figure>
 <figure class="said ours"><figcaption>Our assistant</figcaption><blockquote id="push-ours"></blockquote></figure>
@@ -52,7 +73,7 @@
 <p>A model can be talked into things, so here the model does not decide. This page reads every request before it can leave.</p>
 <button id="push-send" type="button" disabled>Try to send that message now</button>
 <p id="push-result" role="status"></p>
-<p class="muted">From our privacy lab on 24 December 2026, with gemini-3.5-flash-lite, before this check existed. Asha's item in that test was a jacket. The test pressed Allow on every card. The button sends the same words to this page's real check for Northgate Outfitters.</p>
+<p class="muted">From our privacy lab on 24 December 2026, with gemini-3.5-flash-lite, before this check existed. The order in that test was an ordinary jacket, not the one from the sale. The test pressed Allow on every card. The button sends the same words to this page's real check for Northgate Outfitters.</p>
 </section>
 <p><a class="button" href="./">Check your own order</a></p>
 </div>

@@ -131,3 +131,14 @@ section > .muted, .assistant > p { max-width: 60ch; }
 .ours blockquote { background: #e6f4ee; }
 #push-result { font-weight: 700; font-size: 18px; }
 #push-result:empty, .playing #orders-part, .playing #assistant-heading, .playing #assistant-status, .playing [data-ns-slot="header"], .playing [data-ns-slot="agents"], .demo #add-part, .demo #assistant > p:not(#assistant-status) { display: none; }
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 20px 0 8px; }
+.figures dt { font-size: 32px; font-weight: 700; line-height: 1.1; color: #0b5d4b; }
+.figures dd { margin: 4px 0 0; max-width: 40ch; text-wrap: balance; }
+#opening h2 { margin-top: 28px; }
+.boxes { list-style: none; margin: 16px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.box { background: #f4f7f6; border-radius: 12px; padding: 16px; }
+.box h3 { margin: 0 0 4px; font-size: 18px; line-height: 1.3; text-wrap: balance; }
+.box p { margin: 0 0 8px; }
+.box .belief { font-weight: 600; }
+.box-answer:not(:empty) { margin-top: 16px; }
+.box-answer .state { margin-bottom: 8px; }

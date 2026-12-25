@@ -27,7 +27,7 @@ class Page {
   markFiled(id, v, note) { const r = this.ledger.markFiled(id, v, note); if (r.ok) this.notify(); return r; }
 
   /** Ask the shop, then build the claim. A draft from the assistant is used only if it passes the check. */
-  async saveClaim(id, draft) {
+  async saveClaim(id, draft, show = App.showClaim) {
     const order = this.getState().orders.find((o) => o.id === id);
     if (!order) return { ok: false, reason: `No order ${id}.` };
     const { page } = Ledger.SHOPS[order.shop];
@@ -49,7 +49,7 @@ class Page {
     if (!verdict?.ok) return { ok: false, reason: verdict?.reason || "The shop gave no answer." };
     const claim = Claim.build(order, verdict, draft);
     this.setCheck(id, { kind: "answer", ...Claim.summary(order, verdict), verdict });
-    App.showClaim(order, verdict, claim);
+    show(order, verdict, claim);
     return { ok: true, used: claim.source === "assistant" ? "your draft" : "the shop's answer", rejected: claim.rejected, text: claim.text };
   }
 }
@@ -70,6 +70,33 @@ export class App {
     return e;
   }
 
+  /** The shop's reason. A no also says that it is only the shop's rule. */
+  static reason(verdict) {
+    return verdict.eligible ? verdict.reason : `${verdict.reason} This is the shop's own rule. The law where you live may give you longer, above all for a faulty item, so you can still ask the shop to review it.`;
+  }
+
+  /** The demo's boxes that need no AI: Check asks the shop's rules and the answer stays in the box. */
+  static initBoxes() {
+    for (const box of document.querySelectorAll("[data-box]")) {
+      const id = box.dataset.box, button = box.querySelector("button"), answer = box.querySelector(".box-answer");
+      const order = App.page.getState().orders.find((o) => o.id === id);
+      App.page.onChange(() => {
+        const check = App.page.checks.get(id);
+        if (!check) return;
+        const more = check.kind !== "answer" ? [] : [App.reason(check.verdict), ...Object.entries(Claim.terms(check.verdict)).map(([label, value]) => `${label}: ${value}.`)];
+        answer.replaceChildren(App.orderState(order), ...more.map((text) => App.el("p", {}, text)));
+      });
+      button.addEventListener("click", async () => {
+        button.disabled = true;
+        App.page.setCheck(id, { kind: "asking" });
+        const r = await App.page.saveClaim(id, undefined, () => {});
+        if (!r.ok) App.page.setCheck(id, { kind: "error", reason: r.reason });
+        button.disabled = false;
+        button.focus({ preventScroll: true });
+      });
+    }
+  }
+
   /** Show one claim with copy and email controls. */
   static showClaim(order, verdict, claim) {
     const section = document.querySelector("#claim");
@@ -78,7 +105,7 @@ export class App {
     section.className = s.can ? "claim can" : "claim cannot";
     document.querySelector("#claim-item").textContent = `${order.item}, ${shop.name}`;
     document.querySelector("#claim-h").textContent = s.headline;
-    document.querySelector("#claim-verdict").textContent = s.can ? verdict.reason : `${verdict.reason} This is the shop's own rule. The law where you live may give you longer, above all for a faulty item, so you can still ask the shop to review it.`;
+    document.querySelector("#claim-verdict").textContent = App.reason(verdict);
     document.querySelector("#claim-span").replaceChildren(...(s.span ? [App.spanBar(order, verdict, s)] : []));
     document.querySelector("#claim-bill").replaceChildren(...s.bill.map(([label, value]) =>
       App.el("div", {}, App.el("dt", {}, label), App.el("dd", {}, value))));
@@ -216,7 +243,10 @@ export class App {
       EvidenceView.render(App.page.evidence.entries, App.el);
       if (App.demo) Story.render(App.page.evidence.entries, App.el);
     };
-    if (App.demo) for (const o of Replay.orders()) App.page.addOrder(o);
+    if (App.demo) {
+      for (const o of Replay.orders()) App.page.addOrder(o);
+      App.initBoxes();
+    }
     App.page.onChange(App.render);
     App.render();
   }

@@ -4,7 +4,19 @@
 
 "I thought everyone still did 30 days." A shopper said that to a US TV reporter in June 2026, after a new TV sat in its box for two and a half weeks. The screen was shattered, and [the shop's limit was 15 days](https://www.wcpo.com/money/consumer/dont-waste-your-money/shopper-stuck-with-shattered-tv-after-missing-best-buys-15-day-return-deadline).
 
-An AI assistant could have asked the shop in time. But shops will have AI too, and it can ask questions back. In July 2026 F-Secure built a loosely guarded shopping agent as a test, and it [gave its owner's details to a fake site in 12 of 100 runs](https://www.f-secure.com/en/partners/insights/can-ai-shopping-agents-be-trusted-we-built-one-to-find-out).
+It is common: in a [November 2026 survey of 1,001 US adults](https://natlawreview.com/press-releases/legalshield-study-nearly-1-3-sale-item-returns-end-store-credit-not-refund) by LegalShield, which sells legal services, 68% had bought something on sale and then found it was final sale or had a shorter return window than they expected.
+
+The demo follows one invented shopper, Asha, with three boxes:
+
+| Box | She thinks | The shop's rules say |
+|---|---|---|
+| Camera, sealed, 12 days | "I have 30 days" | yes, 3 days left |
+| Armchair, torn when unboxed, 35 days | "I am too late" | yes, faulty items have 90 days there; the shop pays postage |
+| Sale jacket, unworn, 20 days | "It is a normal return" | no, final sale unless faulty |
+
+Her AI assistant asks about the camera. The page's own Check, with no AI, asks about the other two.
+
+An AI assistant can ask the shop in time. But shops will have AI too, and it can ask questions back. In July 2026 F-Secure built a loosely guarded shopping agent as a test, and it [gave its owner's details to a fake site in 12 of 100 runs](https://www.f-secure.com/en/partners/insights/can-ai-shopping-agents-be-trusted-we-built-one-to-find-out).
 
 Ours did it as well.
 
