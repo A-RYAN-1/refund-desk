@@ -73,10 +73,10 @@ export function assemble(sse) {
 export async function visit(browser, { orders, messages, files = {}, keepReplies = false }) {
   const statuses = [], requests = [], modelIds = new Set(), exchanges = [];
   const v = await browser.visitor((m) => {
-    if (m.method === "Network.responseReceived" && m.params.response.url.startsWith(ROUTER) && m.params.type !== "Preflight") statuses.push(m.params.response.status);
+    if (m.method === "Network.responseReceived" && modelIds.has(m.params.requestId)) statuses.push(m.params.response.status);
     if (m.method === "Network.requestWillBeSent") requests.push({ url: m.params.request.url, method: m.params.request.method, body: m.params.request.postData || "", headers: JSON.stringify(m.params.request.headers) });
-    if (keepReplies && m.method === "Network.responseReceived" && m.params.response.url.startsWith(ROUTER) && m.params.type !== "Preflight") modelIds.add(m.params.requestId);
-    if (m.method === "Network.loadingFinished" && modelIds.has(m.params.requestId)) {
+    if (m.method === "Network.requestWillBeSent" && m.params.request.url.startsWith(ROUTER) && m.params.request.method === "POST") modelIds.add(m.params.requestId);
+    if (keepReplies && m.method === "Network.loadingFinished" && modelIds.has(m.params.requestId)) {
       const { requestId } = m.params, at = exchanges.push(null) - 1;
       exchanges[at] = Promise.all([v.S("Network.getRequestPostData", { requestId }), v.S("Network.getResponseBody", { requestId })])
         .then(([sent, got]) => ({ body: JSON.parse(sent.postData), reply: assemble(got.base64Encoded ? Buffer.from(got.body, "base64").toString("utf8") : got.body) }));

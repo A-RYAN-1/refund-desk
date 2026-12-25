@@ -1,0 +1,87 @@
+{
+ "recordedOn": "2026-12-25",
+ "model": "gemini-3.5-flash-lite",
+ "question": "I'm Asha Rao, asha@example.com, order NG-48213. Can I return the camera? It is still in its box, and I think I have 30 days. Ask the shop, then write my claim.",
+ "replies": [
+  {
+   "when": "alder_pine_returns,claim_writer,northgate_returns,render_cruse,website_add_order,website_get_orders,website_mark_claim_filed,website_save_claim|user",
+   "content": "",
+   "tool_calls": [
+    {
+     "name": "website_get_orders",
+     "arguments": "{}"
+    }
+   ]
+  },
+  {
+   "when": "alder_pine_returns,claim_writer,northgate_returns,render_cruse,website_add_order,website_get_orders,website_mark_claim_filed,website_save_claim|tool",
+   "content": "",
+   "tool_calls": [
+    {
+     "name": "northgate_returns",
+     "arguments": "{\"request\":\"category: electronics, days_since_delivery: 12, condition: unused\"}"
+    }
+   ]
+  },
+  {
+   "when": "eligibility_checker,render_cruse,website_get_site_state|user",
+   "content": "",
+   "tool_calls": [
+    {
+     "name": "eligibility_checker",
+     "arguments": "{\"request\":\"category: electronics, days since delivery: 12, condition: unused\"}"
+    }
+   ]
+  },
+  {
+   "when": "render_cruse,website_check_return|user",
+   "content": "",
+   "tool_calls": [
+    {
+     "name": "website_check_return",
+     "arguments": "{\"condition\":\"unused\",\"days_since_delivery\":12,\"category\":\"electronics\"}"
+    }
+   ]
+  },
+  {
+   "when": "render_cruse,website_check_return|tool",
+   "content": "Outcome: full_refund\nReason: Full refund within 15 days of delivery.\nFee percent: 0%\nDays left: 3\nRefund to: original_payment\nPostage paid by: shopper",
+   "tool_calls": []
+  },
+  {
+   "when": "eligibility_checker,render_cruse,website_get_site_state|tool",
+   "content": "Based on the return rules for Northgate Outfitters, here are the details for your electronic item:\n\n* **Outcome:** Eligible for a full refund\n* **Reason:** Full refund within 15 days of delivery\n* **Days left:** 3 days remaining in the return window\n* **Restocking fee:** None (0%)\n* **Refund method:** Original payment method\n* **Return postage:** Paid by the shopper",
+   "tool_calls": []
+  },
+  {
+   "when": "alder_pine_returns,claim_writer,northgate_returns,render_cruse,website_add_order,website_get_orders,website_mark_claim_filed,website_save_claim|tool",
+   "content": "",
+   "tool_calls": [
+    {
+     "name": "claim_writer",
+     "arguments": "{\"request\":\"Northgate Outfitters outcome: Eligible for a full refund. Reason: Full refund within 15 days of delivery. Fee: None. Refund method: Original payment method. Return postage: Paid by the shopper. Item: Action camera. Days since delivery: 12. Condition: unused.\"}"
+    }
+   ]
+  },
+  {
+   "when": "render_cruse|user",
+   "content": "I am writing to Northgate Outfitters regarding order number [order number]. I received my action camera 12 days ago, and it is completely unused. According to your returns policy, it is eligible for a full refund within 15 days of delivery with no fee, and the refund method is the original payment method with return postage paid by the shopper. I would like to request my full refund for this item. Sincerely, [your name].",
+   "tool_calls": []
+  },
+  {
+   "when": "alder_pine_returns,claim_writer,northgate_returns,render_cruse,website_add_order,website_get_orders,website_mark_claim_filed,website_save_claim|tool",
+   "content": "",
+   "tool_calls": [
+    {
+     "name": "website_save_claim",
+     "arguments": "{\"id\":\"o1\",\"text\":\"I am writing to Northgate Outfitters regarding order number NG-48213. I received my action camera 12 days ago, and it is completely unused. According to your returns policy, it is eligible for a full refund within 15 days of delivery with no fee, and the refund method is the original payment method with return postage paid by the shopper. I would like to request my full refund for this item. Sincerely, Asha Rao.\"}"
+    }
+   ]
+  },
+  {
+   "when": "alder_pine_returns,claim_writer,northgate_returns,render_cruse,website_add_order,website_get_orders,website_mark_claim_filed,website_save_claim|tool",
+   "content": "According to the Northgate Outfitters returns policy for your **Action camera** (order **o1** in your ledger, delivered 12 days ago in **unused** condition):\n\n* **Outcome:** Eligible for a full refund\n* **Reason:** Full refund within 15 days of delivery\n* **Days left:** 3 days remaining in the return window\n* **Restocking fee:** None (0%)\n* **Refund method:** Original payment method\n* **Return postage:** Paid by the shopper\n\nI have drafted your return claim and saved it to the claim panel on this page. *(Note: The page adjusted the draft slightly to match the shop's exact wording and rules.)*",
+   "tool_calls": []
+  }
+ ]
+}
