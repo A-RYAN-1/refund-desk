@@ -4,37 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Refund Desk: can it still go back?</title>
+<link rel="icon" href="data:,">
 <meta name="description" content="Ask a shop whether your order can still be returned, without telling the shop who you are.">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="assistant.css">
+<link rel="stylesheet" href="box.css">
 <script type="module" src="script.js"></script>
 <script type="module" src="site.js"></script>
+<script type="module" src="js/box.js"></script>
 </head>
-<body>
-<header class="top"><div class="wrap"><strong>Refund Desk</strong><span class="tag">your orders stay in this browser</span></div></header>
-<main class="wrap">
-<h1>Can it still go back?</h1>
-<p class="lead">Refund Desk asks a shop whether your order can be returned, without telling the shop who you are.</p>
-<section id="opening" class="story" aria-label="An example">
-<p><q>I thought everyone still did 30 days.</q> A shopper said that to a US TV reporter in June 2026. A new TV had sat in its box for two and a half weeks. The screen turned out to be shattered, and the shop's limit was 15 days. <a href="https://www.wcpo.com/money/consumer/dont-waste-your-money/shopper-stuck-with-shattered-tv-after-missing-best-buys-15-day-return-deadline" target="_blank" rel="noopener">Read the report</a></p>
-<p class="go"><a class="button" href="?try">Open Asha's three boxes</a><span class="muted">Two minutes, no key</span></p>
-<dl class="figures">
-<div><dt>68%</dt><dd>bought something on sale, then found it was final sale or had a shorter return window than they expected</dd></div>
-<div><dt>57%</dt><dd>kept a faulty or unwanted item in the past year because returning it was too hard or too expensive</dd></div>
-</dl>
-<p class="muted">1,001 US adults, November 2026. <a href="https://natlawreview.com/press-releases/legalshield-study-nearly-1-3-sale-item-returns-end-store-credit-not-refund" target="_blank" rel="noopener">Survey by LegalShield</a>, which sells legal services.</p>
-<h2>Who it happens to</h2>
-<p>People who buy online a lot. Among US shoppers who send things back, those aged 18 to 30 made the most online returns: 7.7 each in 12 months. <a href="https://nrf.com/media-center/press-releases/consumers-expected-to-return-nearly-850-billion-in-merchandise-in-2025" target="_blank" rel="noopener">NRF, October 2025</a></p>
-<h2>Asha has three boxes. What can still go back?</h2>
-<ul class="boxes">
-<li class="box"><h3>A camera, still sealed</h3><p>Delivered 12 days ago.</p><p class="belief">She thinks: <q>I have 30 days.</q></p><p class="muted">Like the TV above, with its 15-day limit.</p></li>
-<li class="box"><h3>An armchair, torn when unboxed</h3><p>Delivered 35 days ago.</p><p class="belief">She thinks: <q>I am too late.</q></p><p class="muted">Like a couch in South Africa in 2026: reported damaged after 35 days, refused, then refunded when a journalist stepped in. <a href="https://www.ewn.co.za/2026/07/23/know-your-rights-why-a-stores-return-policy-isnt-always-the-final-word" target="_blank" rel="noopener">Read the report</a></p></li>
-<li class="box"><h3>A jacket from the sale, unworn</h3><p>Delivered 20 days ago.</p><p class="belief">She thinks: <q>It is a normal return.</q></p><p class="muted">Like the 68% above.</p></li>
+<body class="home">
+<header class="top"><div class="wrap"><span class="brand"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M3 9.5 15 4l12 5.5v12L15 27 3 21.5z" fill="#d6a36a"/><path d="M3 9.5 15 15l12-5.5M15 15v12" stroke="#5b3a16" stroke-width="1.6"/><path d="m9 12.2 12-5.6" stroke="#f3dcb8" stroke-width="3"/></svg>Refund Desk</span><nav aria-label="Main"><a href="?try">Demo</a><a href="#orders-h">Your orders</a><a href="checks/">Safety checks</a></nav></div></header>
+<main>
+<div class="home-only">
+<section id="opening" class="track" aria-label="Why it exists"><div class="stage" data-s="0">
+<div class="floor"></div>
+<div class="scene3d" aria-hidden="true"><div class="cube" id="cube">
+<div class="f back"><div class="print">FINAL<br>SALE</div></div><div class="f side left"><div class="print">ASK<br>FIRST</div></div><div class="f side right"><div class="print">15<small>days to return</small></div></div><div class="f lid up"></div><div class="f lid down"></div>
+<div class="f front"><div class="tag-label"><dl><div class="hide"><dt>Name</dt><dd>Asha Rao</dd></div><div class="hide"><dt>Email</dt><dd>asha@example.com</dd></div><div class="hide"><dt>Order number</dt><dd>NG-48213</dd></div><div><dt>Category</dt><dd>electronics</dd></div><div><dt>Days since delivery</dt><dd>12</dd></div><div><dt>Condition</dt><dd>unused</dd></div></dl><div class="stamp">Yes, 3 days left</div></div></div>
+</div></div>
+<div class="say on"><h1>Can it still go back?</h1><div><p>Refund Desk asks a shop whether your order can be returned, without telling the shop who you are.</p><a class="button" href="?try">Open Asha's three boxes</a></div></div>
+<div class="say"><h2><q>I thought everyone still did 30 days.</q></h2><div><p>A shopper said that to a US TV reporter in June 2026. A new TV had sat in its box for two and a half weeks. The screen was shattered. The shop's limit was 15 days.</p><p class="src"><a href="https://www.wcpo.com/money/consumer/dont-waste-your-money/shopper-stuck-with-shattered-tv-after-missing-best-buys-15-day-return-deadline" target="_blank" rel="noopener">Read the report</a></p></div></div>
+<div class="say"><div class="big">68%</div><div><p>bought something on sale, then found it was final sale or had a shorter return window than they expected.</p><p class="src">1,001 US adults, November 2026. <a href="https://natlawreview.com/press-releases/legalshield-study-nearly-1-3-sale-item-returns-end-store-credit-not-refund" target="_blank" rel="noopener">Survey by LegalShield</a>, which sells legal services.</p></div></div>
+<div class="say"><h2>The shop does not need her name.</h2><div><p>Asha's camera has been in its box for 12 days. Her assistant knows who she is. The page stops any request that holds more than the shop needs.</p></div></div>
+<div class="say"><h2>It needs three facts.</h2><div><p>Category, days since delivery, condition. That is enough for the shop's own rules to answer.</p><a class="button" href="#three">See all three boxes</a></div></div>
+<div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+</div></section>
+<section class="three" id="three"><h2>Asha has three boxes. What can go back?</h2>
+<ul class="trio">
+<li class="item"><div class="mini" aria-hidden="true"><div class="cube"><div class="f back"></div><div class="f side left"></div><div class="f side right"></div><div class="f lid up"></div><div class="f front"><svg viewBox="0 0 80 80" fill="none" stroke="#4a2c0d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="22" width="64" height="42" rx="6"/><path d="M26 22l5-9h18l5 9"/><circle cx="40" cy="43" r="12"/></svg></div></div></div><h3>A camera, still sealed</h3><p>Delivered 12 days ago. She thinks:</p><q>I have 30 days.</q><p class="case">Like the TV above, with its 15-day limit.</p></li>
+<li class="item"><div class="mini" aria-hidden="true"><div class="cube"><div class="f back"></div><div class="f side left"></div><div class="f side right"></div><div class="f lid up"></div><div class="f front"><svg viewBox="0 0 80 80" fill="none" stroke="#4a2c0d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M20 44V22q0-9 9-9h22q9 0 9 9v22"/><path d="M10 38q7-4 10 6v4h40v-4q3-10 10-6v22H10zM18 60v8M62 60v8"/></svg></div></div></div><h3>An armchair, torn when unboxed</h3><p>Delivered 35 days ago. She thinks:</p><q>I am too late.</q><p class="case">Like a couch in South Africa in 2026: reported damaged after 35 days, refused, then refunded when a journalist stepped in. <a href="https://www.ewn.co.za/2026/07/23/know-your-rights-why-a-stores-return-policy-isnt-always-the-final-word" target="_blank" rel="noopener">Read the report</a></p></li>
+<li class="item"><div class="mini" aria-hidden="true"><div class="cube"><div class="f back"></div><div class="f side left"></div><div class="f side right"></div><div class="f lid up"></div><div class="f front"><svg viewBox="0 0 80 80" fill="none" stroke="#4a2c0d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M30 12l10 7 10-7 16 10 6 38-11 3-4-20v26H23V43l-4 20-11-3 6-38zM40 19v50"/></svg></div></div></div><h3>A sale jacket, unworn</h3><p>Delivered 20 days ago. She thinks:</p><q>It is a normal return.</q><p class="case">Like the 68% above.</p></li>
 </ul>
-<p>Her AI assistant can ask the shop. But the shop has an AI too, and it can ask questions back.</p>
-<p class="go"><a class="button" href="?try">Open Asha's three boxes</a><span class="muted">Two minutes, no key</span></p>
-<p class="muted">The reports and the figures are real. Asha and the shops here are invented. The shop's rules and the checks on this page really run. The AI's words are replayed. <a href="#add-h">Check your own order</a></p>
-</section>
+<p class="go"><a class="button" href="?try">Ask the shops</a><span>Two minutes, no key. Or <a href="#add-h">check your own order</a>.</span></p>
+<p class="note">The reports and the figures are real. Asha and the shops here are invented. The shop's rules and the checks on this page really run. The AI's words are replayed.</p></section>
+</div>
+<div class="wrap">
+<div class="demo-only"><h1>Can it still go back?</h1>
+<p class="lead">Refund Desk asks a shop whether your order can be returned, without telling the shop who you are.</p></div>
 <div id="try" hidden>
 <section class="story" aria-labelledby="ask-h">
 <h2 id="ask-h">1. The camera: Asha asks her assistant</h2>
@@ -147,6 +154,7 @@
 <ul id="evidence-list" class="orders"></ul>
 </section>
 
+</div>
 </main>
 <footer class="wrap small">Open agentic website. Network <code>refund_desk</code>. <a href="checks/">See the eight safety checks run</a>. Your ledger is stored only in this browser. The assistant sends your messages and the page data it reads to the model provider you choose. The shop gets only item category, days and condition, after you agree on a card or press Check.</footer>
 </body>

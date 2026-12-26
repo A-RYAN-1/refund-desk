@@ -8,14 +8,14 @@
    --ns-accent also underlines the chat header. */
 #agent-app {
   --ns-font: system-ui, sans-serif;
-  --ns-bg: #ffffff;
-  --ns-fg: #1f2328;
-  --ns-primary: #0b5d4b;
-  --ns-accent: #0b5d4b;
-  --ns-border: #d0d7de;
+  --ns-bg: #fbf5ea;
+  --ns-fg: #241a10;
+  --ns-primary: #87490f;
+  --ns-accent: #87490f;
+  --ns-border: #dccfb9;
   --ns-panelbg: #ffffff;
-  --ns-msgbg: #f6f8fa;
-  --ns-muted: #59636e;
+  --ns-msgbg: #efe4d0;
+  --ns-muted: #66523d;
 }
 
 .assistant-panels {
