@@ -12,6 +12,7 @@ export class Evidence {
     this.keySentTo = new Set();
     this.secrets = () => [];
     this.onChange = () => {};
+    this.onAnswer = () => {};
   }
 
   add(fields) {
@@ -44,6 +45,11 @@ export class Evidence {
       permission: declined ? "You declined on the card" : decision === "always" ? "You chose always allow on the card" : "You allowed it on the card",
       status: declined ? "declined" : "waiting",
     });
+  }
+
+  /** This page stopped a request before the card. */
+  stopped(info, why) {
+    return this.add({ host: info.peerOrigin, request: info.requestText || "", permission: `This page stopped it: ${why}`, status: "stopped" });
   }
 
   /** Whether the visitor has allowed this shop on a card in this visit. */
@@ -89,7 +95,9 @@ export class Evidence {
       this.changed(entry);
     } else if (ev.kind === "remote_call" && ev.phase === "end") {
       const entry = this.owner(ev.id);
-      if (entry) this.finish(entry, ev.status === "ok" ? "answered" : "failed", ev.responsePreview || ev.error || "");
+      if (!entry) return;
+      this.finish(entry, ev.status === "ok" ? "answered" : "failed", ev.responsePreview || ev.error || "");
+      if (ev.status === "ok" && ev.responsePreview) this.onAnswer(entry);
     } else if (ev.kind === "remote_fetch" && ev.phase === "end" && ev.status === "error") {
       const entry = this.pending(ev.peerOrigin);
       if (entry) this.finish(entry, "failed", ev.error);
@@ -100,6 +108,9 @@ export class Evidence {
       this.changed(entry);
     }
   }
+
+  /** Whether the shop's agent read its own published rules for this answer, with no error on the way. */
+  static usedRules(entry) { return entry.reads.some((r) => r.name === "website_check_return"); }
 
   /** Wrap fetch to note which model hosts answered during a call, and any host a key was sent to. */
   watchFetch(send) {

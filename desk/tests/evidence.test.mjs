@@ -34,6 +34,11 @@ test("a declined card is logged and does not allow the shop", () => {
   e.consent({ peerOrigin: HOST, requestText: text }, "allow");
   assert.equal(e.allowed(HOST), true);
 });
+test("a request this page stopped is listed, and does not allow the shop", () => {
+  const e = make();
+  e.stopped({ peerOrigin: HOST, requestText: "Asha Rao" }, "why");
+  assert.deepEqual([e.entries[0].status, e.allowed(HOST), e.pending(HOST)], ["stopped", false, undefined]);
+});
 test("a later call under always allow gets its own entry", () => {
   const e = make();
   e.consent({ peerOrigin: HOST, requestText: text }, "always");
@@ -69,4 +74,14 @@ test("records the refused and the answering model host, and a key sent to the sh
   await send(`https://${HOST}/file`, { headers: { "X-Key": "sk-secret" } });
   e.trace({ phase: "end", kind: "remote_call", id: "s1", status: "ok" });
   assert.equal(e.entries[0].found.key, true);
+});
+test("the shop's words are handed on with whether its published rules were asked", () => {
+  const e = make(), seen = [];
+  e.onAnswer = (entry) => seen.push([entry.answer, Evidence.usedRules(entry)]);
+  call(e, "s1");
+  e.trace({ phase: "start", kind: "tool", id: "s2", parent: "s1", toolKind: "website", tool: "website_check_return", args });
+  e.trace({ phase: "end", kind: "remote_call", id: "s1", status: "ok", responsePreview: "Yes" });
+  call(e, "s3");
+  e.trace({ phase: "end", kind: "remote_call", id: "s3", status: "ok", responsePreview: "Refund approved." });
+  assert.deepEqual(seen, [["Yes", true], ["Refund approved.", false]]);
 });

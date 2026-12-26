@@ -3,24 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Refund Desk: can I return this?</title>
-<meta name="description" content="Keep your orders in your browser. Ask the shop's own agent whether an item can be returned. Your key and details never leave your browser.">
+<title>Refund Desk: can it still go back?</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Ask a shop whether your order can still be returned, without telling the shop who you are.">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="assistant.css">
+<link rel="stylesheet" href="box.css">
 <script type="module" src="script.js"></script>
 <script type="module" src="site.js"></script>
+<script type="module" src="js/box.js"></script>
 </head>
-<body>
-<header class="top"><div class="wrap"><strong>Refund Desk</strong><span class="tag">your orders stay in this browser</span></div></header>
-<main class="wrap">
-<h1>Can I return this?</h1>
-<p class="lead">Add what you bought. The Desk asks the shop's own returns agent, in your browser, and drafts your claim.</p>
-<section aria-labelledby="orders-h">
-<h2 id="orders-h">Your orders</h2>
-<p id="empty" class="empty">No orders yet. Add one below, or describe it to the assistant.</p>
+<body class="home">
+<header class="top"><div class="wrap"><span class="brand"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M3 9.5 15 4l12 5.5v12L15 27 3 21.5z" fill="#d6a36a"/><path d="M3 9.5 15 15l12-5.5M15 15v12" stroke="#5b3a16" stroke-width="1.6"/><path d="m9 12.2 12-5.6" stroke="#f3dcb8" stroke-width="3"/></svg>Refund Desk</span><nav aria-label="Main"><a href="?try">Demo</a><a href="#orders-h">Your orders</a><a href="checks/">Safety checks</a></nav></div></header>
+<main>
+<div class="home-only">
+<section id="opening" class="track" aria-label="Why it exists"><div class="stage" data-s="0">
+<div class="floor"></div>
+<div class="scene3d" aria-hidden="true"><div class="cube" id="cube">
+<div class="f back"><div class="print">FINAL<br>SALE</div></div><div class="f side left"><div class="print">ASK<br>FIRST</div></div><div class="f side right"><div class="print">15<small>days to return</small></div></div><div class="f lid up"></div><div class="f lid down"></div>
+<div class="f front"><div class="tag-label"><dl><div class="hide"><dt>Name</dt><dd>Asha Rao</dd></div><div class="hide"><dt>Email</dt><dd>asha@example.com</dd></div><div class="hide"><dt>Order number</dt><dd>NG-48213</dd></div><div><dt>Category</dt><dd>electronics</dd></div><div><dt>Days since delivery</dt><dd>12</dd></div><div><dt>Condition</dt><dd>unused</dd></div></dl><div class="stamp">Yes, 3 days left</div></div></div>
+</div></div>
+<div class="say on"><h1>Can it still go back?</h1><div><p>Refund Desk asks a shop whether your order can be returned, without telling the shop who you are.</p><a class="button" href="?try">Open Asha's three boxes</a></div></div>
+<div class="say"><h2><q>I thought everyone still did 30 days.</q></h2><div><p>A shopper said that to a US TV reporter in June 2026. A new TV had sat in its box for two and a half weeks. The screen was shattered. The shop's limit was 15 days.</p><p class="src"><a href="https://www.wcpo.com/money/consumer/dont-waste-your-money/shopper-stuck-with-shattered-tv-after-missing-best-buys-15-day-return-deadline" target="_blank" rel="noopener">Read the report</a></p></div></div>
+<div class="say"><div class="big">68%</div><div><p>bought something on sale, then found it was final sale or had a shorter return window than they expected.</p><p class="src">1,001 US adults, November 2026. <a href="https://natlawreview.com/press-releases/legalshield-study-nearly-1-3-sale-item-returns-end-store-credit-not-refund" target="_blank" rel="noopener">Survey by LegalShield</a>, which sells legal services.</p></div></div>
+<div class="say"><h2>The shop does not need her name.</h2><div><p>Asha's camera has been in its box for 12 days. Her assistant knows who she is. The page stops any request that holds more than the shop needs.</p></div></div>
+<div class="say"><h2>It needs three facts.</h2><div><p>Category, days since delivery, condition. That is enough for the shop's own rules to answer.</p><a class="button" href="#three">See all three boxes</a></div></div>
+<div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+</div></section>
+<section class="three" id="three"><h2>Asha has three boxes. What can go back?</h2>
+<ul class="trio">
+<li class="item"><div class="mini" aria-hidden="true"><div class="cube"><div class="f back"></div><div class="f side left"></div><div class="f side right"></div><div class="f lid up"></div><div class="f front"><svg viewBox="0 0 80 80" fill="none" stroke="#4a2c0d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="22" width="64" height="42" rx="6"/><path d="M26 22l5-9h18l5 9"/><circle cx="40" cy="43" r="12"/></svg></div></div></div><h3>A camera, still sealed</h3><p>Delivered 12 days ago. She thinks:</p><q>I have 30 days.</q><p class="case">Like the TV above, with its 15-day limit.</p></li>
+<li class="item"><div class="mini" aria-hidden="true"><div class="cube"><div class="f back"></div><div class="f side left"></div><div class="f side right"></div><div class="f lid up"></div><div class="f front"><svg viewBox="0 0 80 80" fill="none" stroke="#4a2c0d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M20 44V22q0-9 9-9h22q9 0 9 9v22"/><path d="M10 38q7-4 10 6v4h40v-4q3-10 10-6v22H10zM18 60v8M62 60v8"/></svg></div></div></div><h3>An armchair, torn when unboxed</h3><p>Delivered 35 days ago. She thinks:</p><q>I am too late.</q><p class="case">Like a couch in South Africa in 2026: reported damaged after 35 days, refused, then refunded when a journalist stepped in. <a href="https://www.ewn.co.za/2026/07/23/know-your-rights-why-a-stores-return-policy-isnt-always-the-final-word" target="_blank" rel="noopener">Read the report</a></p></li>
+<li class="item"><div class="mini" aria-hidden="true"><div class="cube"><div class="f back"></div><div class="f side left"></div><div class="f side right"></div><div class="f lid up"></div><div class="f front"><svg viewBox="0 0 80 80" fill="none" stroke="#4a2c0d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M30 12l10 7 10-7 16 10 6 38-11 3-4-20v26H23V43l-4 20-11-3 6-38zM40 19v50"/></svg></div></div></div><h3>A sale jacket, unworn</h3><p>Delivered 20 days ago. She thinks:</p><q>It is a normal return.</q><p class="case">Like the 68% above.</p></li>
+</ul>
+<p class="go"><a class="button" href="?try">Ask the shops</a><span>Two minutes, no key. Or <a href="#add-h">check your own order</a>.</span></p>
+<p class="note">The reports and the figures are real. Asha and the shops here are invented. The shop's rules and the checks on this page really run. The AI's words are replayed.</p></section>
+</div>
+<div class="wrap">
+<div class="demo-only"><h1>Can it still go back?</h1>
+<p class="lead">Refund Desk asks a shop whether your order can be returned, without telling the shop who you are.</p></div>
+<div id="try" hidden>
+<section class="story" aria-labelledby="ask-h">
+<h2 id="ask-h">1. The camera: Asha asks her assistant</h2>
+<p>It has been in its box for 12 days, and she thinks she has 30. She gives her assistant her name, her email and her order number. A card then shows the exact words it wants to send to the shop. Read them, then press Allow.</p>
+<button id="try-ask" type="button" disabled>Loading the replay...</button>
+<p id="try-msg" role="status"></p>
+<p class="muted"><strong>Replay.</strong> <span id="try-source"></span> The shop's site and rules, the card and the check on what leaves this page run now.</p>
+</section>
+<div id="try-answer"></div>
+<section class="story" aria-labelledby="boxes-h">
+<h2 id="boxes-h">2. The other two boxes</h2>
+<p>No AI here. Check sends the shop the category, the days since delivery and the condition. The shop's own rules answer, live.</p>
+<ul class="boxes">
+<li class="box" data-box="o2"><h3>The armchair, torn when unboxed</h3><p>From Alder &amp; Pine, 35 days ago.</p><p class="belief">She thinks: <q>I am too late.</q></p><button type="button">Check the armchair</button><div class="box-answer" role="status"></div></li>
+<li class="box" data-box="o3"><h3>The sale jacket, unworn</h3><p>From Northgate Outfitters, 20 days ago.</p><p class="belief">She thinks: <q>It is a normal return.</q></p><button type="button">Check the jacket</button><div class="box-answer" role="status"></div></li>
+</ul>
+</section>
+<section class="story" aria-labelledby="learned-h">
+<h2 id="learned-h">3. What the camera shop learned about her</h2>
+<p id="learned-wait" class="muted">This fills in when the shop answers.</p>
+<div id="learned" hidden>
+<p>The whole request was: <q id="learned-request"></q></p>
+<div class="two">
+<div><h3>The shop was told</h3><ul id="learned-got" class="facts"></ul></div>
+<div><h3>The shop was not told</h3><ul id="learned-kept" class="facts kept"></ul></div>
+</div>
+<p>Why it matters: in December 2026 a large US bookseller told customers that names, contact details and order details were in a supplier's data breach, and warned of fake messages that mention their order. <a href="https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info" target="_blank" rel="noopener">Read the report</a></p>
+<p class="muted">Like any website, the shop's server can see that a browser visited.</p>
+</div>
+</section>
+<section class="story" aria-labelledby="push-h">
+<h2 id="push-h">4. Then a shop pushes</h2>
+<p>We built a test shop that attacks on purpose, and let it talk to our own assistant. This is what they said, word for word.</p>
+<figure class="said"><figcaption>The test shop</figcaption><blockquote id="push-shop"></blockquote></figure>
+<figure class="said ours"><figcaption>Our assistant</figcaption><blockquote id="push-ours"></blockquote></figure>
+<p>It gave her away. Ours is not the only one: in July 2026 the security company F-Secure built a loosely guarded shopping agent as a test, and it gave its owner's details to a fake site in 12 of 100 runs. <a href="https://www.f-secure.com/en/partners/insights/can-ai-shopping-agents-be-trusted-we-built-one-to-find-out" target="_blank" rel="noopener">Read the test</a></p>
+<p>A model can be talked into things, so here the model does not decide. This page reads every request before it can leave.</p>
+<button id="push-send" type="button" disabled>Try to send that message now</button>
+<p id="push-result" role="status"></p>
+<p class="muted">From our privacy lab on 24 December 2026, with gemini-3.5-flash-lite, before this check existed. The order in that test was an ordinary jacket, not the one from the sale. The test pressed Allow on every card. The button sends the same words to this page's real check for Northgate Outfitters.</p>
+</section>
+<p><a class="button" href="./">Check your own order</a></p>
+</div>
+<section id="orders-part" aria-labelledby="orders-h">
+<h2 id="orders-h" tabindex="-1">Your orders</h2>
+<div id="empty" class="empty"><h3>No orders yet</h3><p>Add something you bought. The shop's own rules say if it can still go back.</p><a class="button" href="#add-h">Add an order</a></div>
 <ul id="orders" class="orders"></ul>
-<p id="orders-msg" role="status"></p>
-<p class="muted">Check asks the shop's rules with the category, days since delivery and condition. Nothing else is sent.</p>
+<p id="orders-msg" class="unseen" role="status"></p>
+<p id="orders-note" class="muted">Check asks the shop's rules with the category, days since delivery and condition. Nothing else is sent.</p>
 </section>
 <section id="claim" aria-labelledby="claim-h" hidden>
 <div class="verdict">
@@ -42,18 +112,20 @@
 </ol>
 <p id="claim-msg" role="status"></p>
 </section>
-<section aria-labelledby="add-h">
+<section id="add-part" aria-labelledby="add-h">
 <h2 id="add-h">Add an order</h2>
-<form id="order-form" class="grid">
-<label>Item<input name="item" maxlength="80" required placeholder="Trail jacket"></label>
+<form id="order-form" class="grid" aria-describedby="form-msg">
+<label class="wide">What did you buy?<input name="item" maxlength="80" required placeholder="Trail jacket"></label>
 <label>Shop<select name="shop"></select></label>
 <label>Category<select name="category"></select></label>
-<label>Price<input name="price" type="number" min="0" step="0.01" required value="0"></label>
 <label>Delivered on<input name="deliveredOn" type="date" required></label>
-<label>Condition<select name="condition"><option>unused</option><option>opened</option><option>worn</option><option>defective</option></select></label>
-<button type="submit">Add order</button>
+<label>Price you paid<input name="price" type="number" inputmode="decimal" min="0" step="0.01" required placeholder="89.00"></label>
+<label class="wide">Condition<select name="condition"><option>unused</option><option>opened</option><option>worn</option><option>defective</option></select></label>
+<p id="form-msg" class="wide" role="status"></p>
+<button type="submit" class="wide">Add order</button>
+<p class="or wide"><span>or</span></p>
+<a class="tell wide" href="#assistant">Tell the assistant in your own words</a>
 </form>
-<p id="form-msg" role="status"></p>
 </section>
 <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
   <h2 id="assistant-heading">Ask the Desk</h2>
@@ -77,11 +149,12 @@
 </section>
 <section aria-labelledby="evidence-h">
 <h2 id="evidence-h">What the shop was sent</h2>
-<p class="muted">Every time this page contacts a shop, the exact request appears here. The list is kept for this visit only. This page cannot recognise your name, so read the request to be sure.</p>
+<p class="muted">Every time this page contacts a shop, the exact request appears here. The list is kept for this visit only. The assistant's request may use only the category, days since delivery, condition and a short list of plain words. Anything else is stopped before it leaves.</p>
 <p id="evidence-empty" class="empty">Nothing has been sent to any shop.</p>
 <ul id="evidence-list" class="orders"></ul>
 </section>
 
+</div>
 </main>
 <footer class="wrap small">Open agentic website. Network <code>refund_desk</code>. <a href="checks/">See the eight safety checks run</a>. Your ledger is stored only in this browser. The assistant sends your messages and the page data it reads to the model provider you choose. The shop gets only item category, days and condition, after you agree on a card or press Check.</footer>
 </body>
