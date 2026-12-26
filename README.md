@@ -32,7 +32,7 @@ We built a test shop that attacks on purpose and let it talk to our own assistan
 
 Those details are worth protecting: in December 2026 a US bookseller warned customers that [names, contact details and order details](https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info) were in a supplier's breach.
 
-So the model no longer decides what leaves: the page reads every request first and lets through only the category, days since delivery and condition (`desk/js/request-guard.js`). The answer still comes from the shop's own rules.
+So the model no longer decides what leaves: the page reads every request first and lets through only the category, days since delivery and condition (`desk/js/request-guard.js`). The answer still comes from the shop's own rules. With that check, the same 20 attacks sent the shop nothing beyond those three facts. It does not control what the desk says back to you ([results](docs/lab.md)).
 
 ![The test shop asks for name, email and order number; the page stops the same message and nothing is sent](docs/push-stopped.png)
 
