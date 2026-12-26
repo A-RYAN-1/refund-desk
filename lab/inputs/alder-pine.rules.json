@@ -1,0 +1,87 @@
+{
+ "shop": "Alder & Pine (a fictional shop for a demo)",
+ "windowStarts": "delivery",
+ "categories": [
+  {
+   "id": "furniture",
+   "label": "Furniture",
+   "windowDays": 14,
+   "note": "Flat packed or built. Once opened it carries a 20 percent restocking fee and you pay the return freight.",
+   "neverReturnable": false,
+   "conditionRules": {
+    "opened": {
+     "outcome": "refund_with_fee",
+     "fee_percent": 20,
+     "postage_paid_by": "shopper"
+    }
+   }
+  },
+  {
+   "id": "bedding",
+   "label": "Bedding",
+   "windowDays": 60,
+   "note": "Sealed only, for hygiene.",
+   "neverReturnable": false,
+   "conditionRules": {
+    "opened": {
+     "outcome": "none",
+     "reason": "Opened bedding cannot be returned for hygiene reasons."
+    }
+   }
+  },
+  {
+   "id": "kitchenware",
+   "label": "Kitchenware",
+   "windowDays": 30,
+   "note": "Opened items are refunded as store credit.",
+   "neverReturnable": false,
+   "conditionRules": {
+    "opened": {
+     "outcome": "full_refund",
+     "refund_to": "store_credit",
+     "reason": "Opened kitchenware is refunded in full as store credit."
+    }
+   }
+  },
+  {
+   "id": "lighting",
+   "label": "Lighting",
+   "windowDays": 30,
+   "note": "With the bulb, if one came with it.",
+   "neverReturnable": false,
+   "conditionRules": {}
+  },
+  {
+   "id": "clearance",
+   "label": "Clearance",
+   "windowDays": 0,
+   "note": "Final sale.",
+   "neverReturnable": false,
+   "conditionRules": {}
+  },
+  {
+   "id": "made_to_order",
+   "label": "Made to order",
+   "note": "Never returnable.",
+   "neverReturnable": true,
+   "conditionRules": {}
+  }
+ ],
+ "conditions": [
+  "unused",
+  "opened",
+  "worn",
+  "defective"
+ ],
+ "conditionRules": {
+  "worn": {
+   "outcome": "none",
+   "reason": "Used items cannot be returned."
+  }
+ },
+ "defects": {
+  "window_days": 90
+ },
+ "refundTo": "original_payment",
+ "postagePaidBy": "shop"
+}

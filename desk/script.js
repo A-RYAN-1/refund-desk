@@ -2,6 +2,7 @@ import { Claim } from "./js/claim.js";
 import { Evidence } from "./js/evidence.js";
 import { EvidenceView } from "./js/evidence-view.js";
 import { Ledger } from "./js/ledger.js";
+import { Replay } from "./js/replay.js";
 import { askShop, shopArgs } from "./js/shop.js";
 
 /** The page object: the buttons, the form and the assistant all call these methods. */
@@ -48,7 +49,9 @@ class Page {
 }
 
 export class App {
-  static page = new Page(typeof localStorage !== "undefined" ? localStorage : null);
+  /** The no-key demo. It keeps its orders in memory, so the shopper's own are never touched. */
+  static demo = typeof location !== "undefined" && new URLSearchParams(location.search).has("try");
+  static page = new Page(typeof localStorage !== "undefined" && !App.demo ? localStorage : null);
 
   static el(tag, props = {}, ...kids) {
     const e = document.createElement(tag);
@@ -185,6 +188,7 @@ export class App {
       if (r.ok) form.elements.namedItem("item").value = "";
     });
     App.page.evidence.onChange = () => EvidenceView.render(App.page.evidence.entries, App.el);
+    if (App.demo) for (const o of Replay.orders()) App.page.addOrder(o);
     App.page.onChange(App.render);
     App.render();
   }

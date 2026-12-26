@@ -8,6 +8,7 @@
 import { App } from "./script.js";
 import { Fallback } from "./js/fallback.js";
 import { Ledger } from "./js/ledger.js";
+import { Replay } from "./js/replay.js";
 import { RequestGuard } from "./js/request-guard.js";
 
 /**
@@ -40,15 +41,17 @@ export class AssistantMount {
   /**
    * Boot the runtime and report the result in the status line.
    *
+   * :param options: Extra boot options. The no-key demo sets its own key, router and model.
    * :return: The runtime engine, or null when boot failed.
    */
-  static async start() {
+  static async start(options = {}) {
     const status = document.querySelector("#assistant-status");
     const siteBase = new URL("./", import.meta.url).href;
     try {
       // Load the runtime here, so a missing or broken runtime is reported too.
       const { boot } = await import("./runtime/index.js");
       const booted = await boot("#agent-app", {
+        ...options,
         originUrl: siteBase,
         sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
       });
@@ -297,6 +300,37 @@ export class AssistantMount {
     resolve(dialog.returnValue === "confirm");
   }
 
+  /** The no-key demo: replay the model's replies and send its question from a button. */
+  static async startDemo() {
+    const at = (id) => document.querySelector(id);
+    document.body.classList.add("demo");
+    at("#try").hidden = false;
+    let recording;
+    try {
+      const response = await fetch(new URL(Replay.FILE, import.meta.url));
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      recording = await response.json();
+    } catch {
+      at("#try-msg").textContent = "The recording could not be loaded. Check on any order below still asks the shop, with no key.";
+      return;
+    }
+    const on = new Date(recording.recordedOn).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    at("#try-source").textContent = `The AI's words were recorded on ${on} from a real run with ${recording.model}. Only the dates are moved to today.`;
+    window.fetch = App.page.evidence.watchFetch(new Replay(recording).wrap(window.fetch.bind(window)));
+    if (!(await AssistantMount.start({ byokKey: "replay", router: Replay.ROUTER, model: recording.model }))) return;
+    at("#ns-msgs .ns-msg.bot").textContent = "This is a replay. Press the button above, or here is the question it knows: " + recording.question;
+    at("#assistant-status").textContent = "Replay ready. Your messages do not go to an AI provider.";
+    const ask = at("#try-ask"), input = at("#ns-input");
+    ask.textContent = `Ask: ${recording.question}`;
+    ask.disabled = false;
+    ask.addEventListener("click", () => {
+      input.value = recording.question;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      at("#ns-send").click();
+      at("#assistant").scrollIntoView({ block: "start" });
+    });
+  }
+
   /**
    * Put focus back in the chat input when a dialog or the consent card left it on the
    * page body. A chat form disables its controls when it is sent, so focus can fall to
@@ -310,7 +344,9 @@ export class AssistantMount {
 }
 
 // Boot only in a browser. Node tests import this file to check the dialog's words.
-if (typeof window !== "undefined") {
+if (typeof window !== "undefined" && App.demo) {
+  await AssistantMount.startDemo();
+} else if (typeof window !== "undefined") {
   const input = document.querySelector("#backup-key");
   input.value = sessionStorage.getItem("backup-key") || "";
   input.addEventListener("input", () => sessionStorage.setItem("backup-key", input.value.trim()));
