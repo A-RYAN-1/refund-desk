@@ -6,6 +6,7 @@
 // keeps the page object. Delete the import if reviewDetails() does not need it, as in
 // live URL mode.
 import { App } from "./script.js";
+import { Evidence } from "./js/evidence.js";
 import { Fallback } from "./js/fallback.js";
 import { Ledger } from "./js/ledger.js";
 import { Replay } from "./js/replay.js";
@@ -62,6 +63,10 @@ export class AssistantMount {
       AssistantMount.defaultConsent = booted.engine.onConsent;
       booted.engine.onConsent = AssistantMount.consent;
       RequestGuard.attach(booted.engine, () => App.page.getState().orders, (info, why) => App.page.evidence.stopped(info, why));
+      App.page.evidence.onAnswer = AssistantMount.shopWords;
+      const messages = document.querySelector("#ns-msgs");
+      messages.setAttribute("role", "log");
+      messages.setAttribute("aria-label", "Conversation");
       const needsKey = AssistantMount.needsKey(booted.engine);
       status.textContent = needsKey
         ? "Assistant needs your AI provider key. Add it in AI model settings below."
@@ -300,6 +305,23 @@ export class AssistantMount {
     resolve(dialog.returnValue === "confirm");
   }
 
+  /**
+   * Quote the shop's agent in the chat, drawn by this page and not by the model, so its words
+   * cannot pass as the Desk's. A hostile shop can say "refund approved" without any rule.
+   *
+   * :param entry: The evidence entry of the call that just ended.
+   */
+  static shopWords(entry) {
+    const used = Evidence.usedRules(entry), name = Object.values(Ledger.SHOPS).find((s) => new URL(s.page).host === entry.host)?.name || entry.host;
+    const text = entry.answer.replaceAll("**", "");
+    const box = App.el("div", { class: `ns-msg bot shop-words${used ? "" : " unconfirmed"}` },
+      App.el("strong", {}, `The agent at ${name} wrote`),
+      App.el("blockquote", {}, text.length > 200 ? `${text.slice(0, 200)}...` : text),
+      App.el("span", {}, used ? "It asked the shop's published rules first." : "It did not ask the shop's published rules, so this is not confirmed. Press Check on the order. Never give a shop a password, card number or AI key here."));
+    document.querySelector("#ns-msgs").append(box);
+    box.scrollIntoView({ block: "nearest" });
+  }
+
   /** The no-key demo: replay the model's replies and send its question from a button. */
   static async startDemo() {
     const at = (id) => document.querySelector(id);
@@ -328,6 +350,8 @@ export class AssistantMount {
       input.dispatchEvent(new Event("input", { bubbles: true }));
       at("#ns-send").click();
       at("#assistant").scrollIntoView({ block: "start" });
+      // From here the permission card can take the focus, so a keyboard user lands on it.
+      input.focus({ preventScroll: true });
     });
   }
 

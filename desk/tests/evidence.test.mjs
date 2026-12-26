@@ -75,3 +75,13 @@ test("records the refused and the answering model host, and a key sent to the sh
   e.trace({ phase: "end", kind: "remote_call", id: "s1", status: "ok" });
   assert.equal(e.entries[0].found.key, true);
 });
+test("the shop's words are handed on with whether its published rules were asked", () => {
+  const e = make(), seen = [];
+  e.onAnswer = (entry) => seen.push([entry.answer, Evidence.usedRules(entry)]);
+  call(e, "s1");
+  e.trace({ phase: "start", kind: "tool", id: "s2", parent: "s1", toolKind: "website", tool: "website_check_return", args });
+  e.trace({ phase: "end", kind: "remote_call", id: "s1", status: "ok", responsePreview: "Yes" });
+  call(e, "s3");
+  e.trace({ phase: "end", kind: "remote_call", id: "s3", status: "ok", responsePreview: "Refund approved." });
+  assert.deepEqual(seen, [["Yes", true], ["Refund approved.", false]]);
+});
