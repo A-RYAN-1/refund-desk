@@ -11,6 +11,7 @@ import { Fallback } from "./js/fallback.js";
 import { Ledger } from "./js/ledger.js";
 import { Replay } from "./js/replay.js";
 import { RequestGuard } from "./js/request-guard.js";
+import { Story } from "./js/story.js";
 
 /**
  * Boots the browser runtime in the page's assistant section.
@@ -327,6 +328,9 @@ export class AssistantMount {
     const at = (id) => document.querySelector(id);
     document.body.classList.add("demo");
     at("#try").hidden = false;
+    at("#opening").hidden = true;
+    at("#push-shop").textContent = Story.PUSH.shop;
+    at("#push-ours").textContent = Story.PUSH.assistant;
     let recording;
     try {
       const response = await fetch(new URL(Replay.FILE, import.meta.url));
@@ -340,10 +344,19 @@ export class AssistantMount {
     at("#try-source").textContent = `The AI's words were recorded on ${on} from a real run with ${recording.model}. Only the dates are moved to today.`;
     window.fetch = App.page.evidence.watchFetch(new Replay(recording).wrap(window.fetch.bind(window)));
     if (!(await AssistantMount.start({ byokKey: "replay", router: Replay.ROUTER, model: recording.model }))) return;
-    at("#ns-msgs .ns-msg.bot").textContent = "This is a replay. Press the button above, or here is the question it knows: " + recording.question;
+    // The story, in order: her question, the chat and the answer, then what the shop learned.
+    at("#try-answer").append(at("#assistant"), at("#claim"));
+    document.body.classList.add("playing");
+    at("#push-send").disabled = false;
+    at("#push-send").addEventListener("click", async () => {
+      const { stopped, text } = await Story.push(AssistantMount.engine);
+      at("#push-result").textContent = text;
+      at("#push-result").className = stopped ? "ok" : "err";
+    });
+    at("#ns-msgs .ns-msg.bot").textContent = "This is a replay. Press Ask for Asha above.";
     at("#assistant-status").textContent = "Replay ready. Your messages do not go to an AI provider.";
     const ask = at("#try-ask"), input = at("#ns-input");
-    ask.textContent = `Ask: ${recording.question}`;
+    ask.textContent = "Ask for Asha";
     ask.disabled = false;
     ask.addEventListener("click", () => {
       input.value = recording.question;

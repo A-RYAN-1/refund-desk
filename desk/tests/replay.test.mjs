@@ -44,8 +44,8 @@ test("the ledger accepts the sample orders", () => {
   const ledger = new Ledger(null, () => today);
   assert.deepEqual(Replay.orders(today).map((o) => ledger.addOrder(o).order?.id), ["o1", "o2", "o3"]);
 });
-test("the published recording holds no key, no fixed date and starts with the shopper's question", { skip: !fs.existsSync(new URL("../replay/jacket.json", import.meta.url)) && "not recorded yet" }, () => {
-  const text = fs.readFileSync(new URL("../replay/jacket.json", import.meta.url), "utf8"), r = JSON.parse(text);
+test("the published recording holds no key, no fixed date and starts with the shopper's question", { skip: !fs.existsSync(new URL("../replay/asha.json", import.meta.url)) && "not recorded yet" }, () => {
+  const text = fs.readFileSync(new URL("../replay/asha.json", import.meta.url), "utf8"), r = JSON.parse(text);
   assert.match(r.replies[0].when, /\|user$/);
   assert.doesNotMatch(JSON.stringify(r.replies), /\d{4}-\d{2}-\d{2}|AIza|Bearer/);
 });
