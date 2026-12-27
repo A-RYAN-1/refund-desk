@@ -16,13 +16,22 @@ export class Claim {
     return (String(text).match(/\d+(?:,\d{3})*(?:\.\d+)?/g) || []).map((n) => Number(n.replaceAll(",", "")));
   }
 
+  /** An order number written after the word "order", such as "order NG-48213". */
+  static ORDER_REF = /(\border(?:\s+(?:number|no\.?|id))?\s*[:#]?\s*)((?:[A-Z]{1,5}-?)?\d{4,})\b/gi;
+
+  /** The order numbers the shopper typed: theirs to state in their own claim. */
+  static orderRefs(messages) {
+    return new Set(messages.flatMap((m) => [...String(m).matchAll(Claim.ORDER_REF)].map((r) => r[2].toUpperCase())));
+  }
+
   /** Why a draft must not be used, or "" when it states nothing the shop or ledger did not.
    * shortcut: figures spelled out as words ("thirty days") are not caught; add a word list if a model does it. */
-  static problem(text, order, verdict) {
+  static problem(text, order, verdict, refs = new Set()) {
     const draft = String(text ?? "").trim();
     if (!draft || draft.length > 1500) return "The draft is empty or too long.";
     const allowed = Claim.allowedNumbers(order, verdict);
-    const wrong = Claim.numbers(draft).find((n) => !allowed.has(n));
+    const figures = draft.replace(Claim.ORDER_REF, (all, lead, ref) => (refs.has(ref.toUpperCase()) ? lead : all));
+    const wrong = Claim.numbers(figures).find((n) => !allowed.has(n));
     if (wrong !== undefined) return `The draft states ${wrong}, which neither the shop nor your ledger gave.`;
     // A right number in the wrong role is still wrong: a percentage can only be the shop's fee.
     const percents = draft.match(/\d+(?:\.\d+)?\s*(?:%|percent|per cent)/gi) || [];
@@ -94,8 +103,8 @@ export class Claim {
   }
 
   /** Use the model's draft only if it passes, else rebuild it from the shop's answer. */
-  static build(order, verdict, draft) {
-    const reason = draft === undefined ? "" : Claim.problem(draft, order, verdict);
+  static build(order, verdict, draft, refs) {
+    const reason = draft === undefined ? "" : Claim.problem(draft, order, verdict, refs);
     const used = draft !== undefined && !reason;
     return { text: used ? String(draft).trim() : Claim.template(order, verdict), source: used ? "assistant" : "shop", rejected: reason };
   }

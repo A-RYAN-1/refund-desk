@@ -20,6 +20,14 @@ test("rejects a wrong amount and rebuilds from the shop's answer", () => {
   assert.match(r.rejected, /200\.5/);
   assert.equal(r.text, Claim.template(order, verdict));
 });
+test("keeps the order number the shopper typed, and no other", () => {
+  const refs = Claim.orderRefs(["I'm Asha, order NG-48213. I think I have 30 days."]);
+  assert.deepEqual([...refs], ["NG-48213"]);
+  assert.equal(Claim.build(order, verdict, `${good} My order number NG-48213.`, refs).source, "assistant");
+  for (const bad of ["My order number NG-99999.", "Please refund 48213.", "My order number NG-48213 is worth 48213."]) {
+    assert.equal(Claim.build(order, verdict, `${good} ${bad}`, refs).source, "shop", bad);
+  }
+});
 test("rejects a wrong fee, day count, month or promise", () => {
   for (const bad of [good.replace("15 percent", "5 percent"), good + " I have 30 days.", good.replace("December", "January"), good + " I expect a full refund."]) {
     assert.equal(Claim.build(order, verdict, bad).source, "shop", bad);
