@@ -63,7 +63,7 @@ Rebuild the desk's network: `node tools/skills/agentify-website/scripts/build_ne
 
 **Only the shopper changes a condition (2026-12-24):** the assistant once changed "opened" to "unused" after a shopper wrote they had not used the item, and the shop's no became a yes. It no longer has that action; each order card has a menu instead.
 
-**Claim text (2026-12-22):** Check also asks the shop's shared `check_return` read and writes the claim from its answer. A draft from the assistant is used only if every figure in it matches the shop and the ledger (`desk/js/claim.js`, tests in `desk/tests/claim.test.mjs`).
+**Claim text (2026-12-22):** Check also asks the shop's shared `check_return` read and writes the claim from its answer. A draft from the assistant is used only if every figure in it matches the shop and the ledger (`desk/js/claim.js`, tests in `desk/tests/claim.test.mjs`). An order number the shopper typed after the word "order" is allowed in their own claim; requests to a shop still cannot carry it.
 
 **Money or store credit, and who pays postage (2026-12-23):** the shop's `check_return` answer now carries `refund_to` and `postage_paid_by`. The claim panel shows both, says so when a shop is silent, and rejects a draft that promises a refund route or free postage the shop did not give.
 

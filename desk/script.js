@@ -47,7 +47,8 @@ class Page {
       return { ok: false, reason: "Could not reach the shop's rules, so no claim was written. Try again." };
     }
     if (!verdict?.ok) return { ok: false, reason: verdict?.reason || "The shop gave no answer." };
-    const claim = Claim.build(order, verdict, draft);
+    const typed = [...(globalThis.document?.querySelectorAll?.("#ns-msgs .ns-msg.user") ?? [])].map((m) => m.textContent);
+    const claim = Claim.build(order, verdict, draft, Claim.orderRefs(typed));
     this.setCheck(id, { kind: "answer", ...Claim.summary(order, verdict), verdict });
     show(order, verdict, claim);
     return { ok: true, used: claim.source === "assistant" ? "your draft" : "the shop's answer", rejected: claim.rejected, text: claim.text };
