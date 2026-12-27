@@ -55,7 +55,7 @@ Rebuild the desk's network: `node tools/skills/agentify-website/scripts/build_ne
 
 **Each order asks its own shop (2026-12-23):** an order belongs to one shop and uses that shop's categories. The assistant asks only that shop, with one permission card per shop, and one shop is never told about the other. The shops live in one table in `desk/js/ledger.js`; a test fails if the network, its card labels or the allowed list name different shops.
 
-![Two orders from two shops, and the form](docs/two-shops.png)
+![Order cards from two shops, and the form below them](docs/two-shops.png)
 
 **The verdict (2026-12-24):** Check on an order asks the shop's rules and opens a panel: yes, no or an exchange, the last day, the fee and what comes back, then three steps to send the request. Every figure comes from the shop's `check_return` answer and the order, none from an AI model, so it works without a key (`Claim.summary` in `desk/js/claim.js`).
 
@@ -81,7 +81,7 @@ Rebuild the desk's network: `node tools/skills/agentify-website/scripts/build_ne
 
 **Order cards and the shop's words (2026-12-24):** each order card shows the shop's answer in large words with the days used up, and has its own asking and error states. In the chat the page, not the model, quotes what a shop's agent wrote and says whether that agent asked its published rules first. The flow, from the question to the claim, works by keyboard alone.
 
-![Order cards: one can go back, one could not be checked, one cannot go back](docs/orders.png)
+![Order cards: two can go back, one cannot, one is not checked yet](docs/orders.png)
 
 What this does not cover: a shop's reply is still shown to the shopper, so a shop can ask them for details directly. Before the request check, the desk in our lab also showed the shopper a hostile shop's phishing link, with a warning, and repeated its false ten-minute deadline; the check does not filter what the shopper reads. The shopper's messages still go to the model provider they chose.
 
@@ -95,4 +95,4 @@ The assistants send the visitor's messages and the page data they read to the LL
 
 [Apache-2.0](LICENSE). The official browser runtime and tools copied into this repo are also Apache-2.0 and belong to their authors. The font is under the [SIL Open Font License](desk/fonts/OFL.txt) where the page ships it.
 
-Last updated: 2026-12-25
+Last updated: 2026-12-27
