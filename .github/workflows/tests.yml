@@ -14,3 +14,16 @@ jobs:
         with:
           node-version: 22
       - run: node --test "desk/tests/*.test.mjs" "lab/*.test.mjs"
+  # The organisers' Stage 1 check against the live sites. No model key, so the one real model request is skipped.
+  conformance:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [refund-desk, northgate-returns, alder-pine-returns]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node tools/conformance/check_site.mjs https://${{ matrix.site }}.a-ryan-1.workers.dev/
